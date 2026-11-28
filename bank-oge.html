@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Банк заданий ОГЭ | БИОЕГЭ с Любовью</title>
+<meta name="description" content="Тематический банк и тренажёры заданий ОГЭ по биологии. Подготовка к ОГЭ 2027.">
 
 <style>
 :root {
@@ -15,11 +15,10 @@
   --cream: #fbfaf5;
   --text: #303b33;
   --muted: #788078;
+  --border: #e8e9df;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -31,7 +30,7 @@ body {
 
 header {
   background: white;
-  border-bottom: 1px solid #e8e8df;
+  border-bottom: 1px solid var(--border);
   padding: 18px 20px;
 }
 
@@ -58,9 +57,7 @@ header {
   font-weight: bold;
 }
 
-.back-link:hover {
-  color: var(--gold);
-}
+.back-link:hover { color: var(--gold); }
 
 main {
   max-width: 1100px;
@@ -101,6 +98,12 @@ h1 {
   margin: 35px 0 18px;
 }
 
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin: -5px 0 22px;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -109,13 +112,19 @@ h1 {
 
 .card {
   background: white;
-  border: 1px solid #e8e9df;
+  border: 1px solid var(--border);
   border-radius: 15px;
   padding: 23px;
   min-height: 190px;
   display: flex;
   flex-direction: column;
   box-shadow: 0 5px 18px rgba(39, 65, 47, 0.045);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card.active:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(39, 65, 47, 0.10);
 }
 
 .card-icon {
@@ -135,8 +144,11 @@ h1 {
   margin: 0 0 18px;
 }
 
-.coming {
+.card-bottom {
   margin-top: auto;
+}
+
+.coming {
   color: #9a854e;
   background: #f7f2e5;
   border-radius: 8px;
@@ -146,8 +158,48 @@ h1 {
   font-weight: bold;
 }
 
+.part-heading {
+  margin: 32px 0 18px;
+  padding: 13px 18px;
+  background: var(--green-light);
+  border-left: 4px solid var(--gold);
+  border-radius: 9px;
+  color: var(--green-dark);
+  font-size: 18px;
+}
+
+.task-card {
+  min-height: 180px;
+  padding: 20px;
+}
+
+.task-number {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--green-light);
+  color: var(--green-dark);
+  border-radius: 12px;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.task-card h3 {
+  font-size: 17px;
+}
+
+.task-card p {
+  font-size: 13px;
+}
+
+.task-card .coming {
+  font-size: 12px;
+}
+
 .note {
-  margin-top: 35px;
+  margin-top: 40px;
   padding: 20px 23px;
   background: var(--green-light);
   border-left: 4px solid var(--gold);
@@ -161,21 +213,23 @@ footer {
   padding: 25px 20px;
   color: var(--muted);
   font-size: 13px;
-  border-top: 1px solid #e8e8df;
+  border-top: 1px solid var(--border);
   background: white;
 }
 
-@media (max-width: 600px) {
-  main {
-    padding-top: 30px;
-  }
+footer strong { color: var(--green); }
 
-  .card {
-    min-height: 175px;
-  }
+@media (max-width: 600px) {
+  main { padding-top: 30px; }
+
+  .card { min-height: 175px; }
 
   .header-inner {
     justify-content: center;
+  }
+
+  .task-card {
+    min-height: 155px;
   }
 }
 </style>
@@ -195,13 +249,14 @@ footer {
 <main>
 
   <section class="intro">
-    <div class="eyebrow">Подготовка к экзамену</div>
+    <div class="eyebrow">Подготовка к экзамену · 2027</div>
 
     <h1>Банк заданий ОГЭ по биологии</h1>
 
     <p>
       Изучай темы, проверяй знания и закрепляй материал
       с помощью авторских заданий и тренировочных материалов.
+      Выбирай интересующий раздел и начинай подготовку!
     </p>
   </section>
 
@@ -216,7 +271,7 @@ footer {
         Строение клетки, органоиды, химические вещества
         и их функции.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -226,7 +281,7 @@ footer {
         Системы органов, строение и функции организма,
         процессы жизнедеятельности.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -236,7 +291,7 @@ footer {
         Строение растений, ткани, органы,
         размножение и жизненные процессы.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -246,7 +301,7 @@ footer {
         Многообразие животных, особенности строения,
         классификация и жизнедеятельность.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -256,7 +311,7 @@ footer {
         Особенности строения, питания, размножения
         и значение в природе.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -266,7 +321,7 @@ footer {
         Экосистемы, пищевые цепи, связи организмов
         и факторы окружающей среды.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
     <article class="card">
@@ -276,22 +331,238 @@ footer {
         Основные закономерности живой природы,
         свойства живого и методы биологии.
       </p>
-      <span class="coming">Скоро</span>
+      <div class="card-bottom"><span class="coming">Скоро</span></div>
     </article>
 
   </section>
 
+  <section style="margin-top:60px;">
+
+    <h2 class="section-title">Практика по номерам заданий ОГЭ</h2>
+
+    <p class="section-description">
+      Тренируйся выполнять задания в формате экзамена.
+      В банке будут собраны задания разных типов и уровней сложности.
+    </p>
+
+    <div class="part-heading">
+      Часть 1 · Задания 1–21 · Краткий ответ
+    </div>
+
+    <div class="cards">
+
+      <article class="card task-card">
+        <div class="task-number">1</div>
+        <h3>Биология как наука</h3>
+        <p>Свойства живого, профессии, методы биологического исследования.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">2</div>
+        <h3>Царства живой природы</h3>
+        <p>Распределение организмов по царствам живой природы.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">3</div>
+        <h3>Систематика организмов</h3>
+        <p>Систематические категории и последовательность таксонов.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">4</div>
+        <h3>Работа с графиками</h3>
+        <p>Анализ графиков и выявление биологических закономерностей.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">5</div>
+        <h3>Последовательность действий</h3>
+        <p>Порядок выполнения биологических процессов и практических действий.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">6</div>
+        <h3>Биологические приборы</h3>
+        <p>Определение назначения приборов и методов исследования.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">7</div>
+        <h3>Характеристика организмов</h3>
+        <p>Выбор верных утверждений по описанию биологического объекта.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">8</div>
+        <h3>Ткани и органы</h3>
+        <p>Установление взаимосвязи между тканями и органами.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">9</div>
+        <h3>Сравнение организмов</h3>
+        <p>Сравнительная характеристика групп организмов и их признаков.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">10</div>
+        <h3>Биологический текст</h3>
+        <p>Заполнение пропусков в тексте с использованием биологических понятий.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">11</div>
+        <h3>Развитие организмов</h3>
+        <p>Соответствие между животными и типами их развития.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">12</div>
+        <h3>Верные суждения</h3>
+        <p>Проверка биологических утверждений и оценка их достоверности.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">13</div>
+        <h3>Работа с фотографиями</h3>
+        <p>Определение внешних признаков биологических объектов по изображению.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">14</div>
+        <h3>Биологические рисунки</h3>
+        <p>Распознавание органов, структур и систем органов по рисункам.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">15</div>
+        <h3>Физиология человека</h3>
+        <p>Объяснение физиологических процессов и реакций организма.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">16</div>
+        <h3>Строение органов</h3>
+        <p>Анализ рисунков, определение структур и проверка подписей.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">17</div>
+        <h3>Нервная регуляция</h3>
+        <p>Рефлексы, условные и безусловные реакции организма.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">18</div>
+        <h3>Кровеносная система</h3>
+        <p>Кровеносные сосуды и направления движения крови.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">19</div>
+        <h3>Экологические характеристики</h3>
+        <p>Экологические группы организмов и их положение в экосистемах.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">20</div>
+        <h3>Пищевые цепи</h3>
+        <p>Составление цепей питания и анализ пищевых связей.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">21</div>
+        <h3>Экологические прогнозы</h3>
+        <p>Анализ изменений численности организмов в экосистеме.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+    </div>
+
+    <div class="part-heading" style="margin-top:40px;">
+      Часть 2 · Задания 22–26 · Развёрнутый ответ
+    </div>
+
+    <div class="cards">
+
+      <article class="card task-card">
+        <div class="task-number">22</div>
+        <h3>Анализ биологического рисунка</h3>
+        <p>Определение структур и объяснение их функций по схеме или рисунку.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">23</div>
+        <h3>Биологический эксперимент</h3>
+        <p>Анализ условий опыта, объяснение результатов и биологических явлений.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">24</div>
+        <h3>Работа с текстом</h3>
+        <p>Извлечение информации из биологического текста и применение знаний.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">25</div>
+        <h3>Анализ таблиц и схем</h3>
+        <p>Интерпретация данных, таблиц и эволюционных схем.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+      <article class="card task-card">
+        <div class="task-number">26</div>
+        <h3>Биологические расчёты</h3>
+        <p>Расчёт энергозатрат, анализ пищевой ценности и здоровое питание.</p>
+        <div class="card-bottom"><span class="coming">Скоро</span></div>
+      </article>
+
+    </div>
+
+  </section>
+
   <div class="note">
-    <strong>Важно!</strong>
-    Банк заданий будет постепенно пополняться.
-    Новые тематические тренажёры появятся в соответствующих разделах.
+    <strong>Как работать с банком заданий?</strong><br>
+    Выбирай тематический раздел или номер задания.
+    Выполняй тренировочные упражнения, проверяй ответы
+    и разбирай ошибки. Новые тренажёры будут постепенно
+    появляться на сайте.
   </div>
 
 </main>
 
 <footer>
-  БИОЕГЭ с Любовью · Авторские материалы по биологии
+  <strong>БИОЕГЭ с Любовью</strong><br>
+  Авторские материалы по биологии · ОГЭ · ЕГЭ<br>
+  <a href="./index.html" style="color:#315f45;text-decoration:none;">
+    Вернуться на главную
+  </a>
 </footer>
 
 </body>
 </html>
+
