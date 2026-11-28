@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -18,7 +19,9 @@
   --border: #e8e9df;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -57,7 +60,9 @@ header {
   font-weight: bold;
 }
 
-.back-link:hover { color: var(--gold); }
+.back-link:hover {
+  color: var(--gold);
+}
 
 main {
   max-width: 1100px;
@@ -198,6 +203,25 @@ h1 {
   font-size: 12px;
 }
 
+/* Ссылка на тренажёр без синей кнопки */
+
+.task-link {
+  display: inline-block;
+  color: var(--green);
+  background: transparent;
+  border: none;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.task-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
 .note {
   margin-top: 40px;
   padding: 20px 23px;
@@ -206,6 +230,15 @@ h1 {
   border-radius: 10px;
   color: var(--green-dark);
   font-size: 14px;
+}
+
+.source-note {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
 }
 
 footer {
@@ -217,12 +250,27 @@ footer {
   background: white;
 }
 
-footer strong { color: var(--green); }
+footer strong {
+  color: var(--green);
+}
+
+footer a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
 
 @media (max-width: 600px) {
-  main { padding-top: 30px; }
+  main {
+    padding-top: 30px;
+  }
 
-  .card { min-height: 175px; }
+  .card {
+    min-height: 175px;
+  }
 
   .header-inner {
     justify-content: center;
@@ -393,14 +441,16 @@ footer strong { color: var(--green); }
         <div class="card-bottom"><span class="coming">Скоро</span></div>
       </article>
 
-   <article class="card task-card">
-  <div class="task-number">7</div>
-  <h3>Характеристика организмов</h3>
-  <p>Выбор верных утверждений по описанию биологического объекта.</p>
-  <div class="card-bottom">
-    <a class="btn" href="./oge-line-7.html">Перейти к заданиям</a>
-  </div>
-</article>
+      <article class="card task-card">
+        <div class="task-number">7</div>
+        <h3>Характеристика организмов</h3>
+        <p>Выбор верных утверждений по описанию биологического объекта.</p>
+        <div class="card-bottom">
+          <a class="task-link" href="./oge-line-7.html">
+            Перейти к заданиям →
+          </a>
+        </div>
+      </article>
 
       <article class="card task-card">
         <div class="task-number">8</div>
@@ -555,16 +605,19 @@ footer strong { color: var(--green); }
     появляться на сайте.
   </div>
 
+  <div class="source-note">
+    Источник заданий: Открытый банк заданий ФИПИ.
+  </div>
+
 </main>
 
 <footer>
   <strong>БИОЕГЭ с Любовью</strong><br>
   Авторские материалы по биологии · ОГЭ · ЕГЭ<br>
-  <a href="./index.html" style="color:#315f45;text-decoration:none;">
+  <a href="./index.html">
     Вернуться на главную
   </a>
 </footer>
 
 </body>
 </html>
-
