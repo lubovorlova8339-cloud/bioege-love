@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ОГЭ · Линия 7 — БИОЕГЭ с Любовью</title>
+  .source-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 10px;
+}
 <style>.task h3 {
   font-size: 19px;
   color: var(--green);
@@ -152,6 +158,9 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <button id="finish" onclick="showSummary()">Посмотреть общий результат</button>
 <button class="reset-one" onclick="resetAll()">Сбросить весь прогресс</button>
 <div id="summary" class="panel" style="display:none;margin-top:15px"></div>
+<div class="source-note">
+  Источник заданий: Открытый банк заданий ФИПИ.
+</div>  
 </main>
 
 <footer>БИОЕГЭ с Любовью · Подготовка к ОГЭ</footer>
@@ -1277,7 +1286,104 @@ function resetAll() {
     behavior: "smooth"
   });
 }
-renderTasks();
+renderTasks();function renderTasks() {
+  const container = document.getElementById("tasks");
+
+  container.innerHTML = tasks.map(task => {
+    const saved = savedProgress[task.n] || {};
+    const selected = saved.selected || [];
+    const checked = saved.checked === true;
+    const correct = saved.correct === true;
+
+    return `
+      <article class="task" id="task-${task.n}">
+        <h3>
+          <span class="task-number">Задание ${task.n}</span>
+        </h3>
+
+        <p class="stem">${escapeHTML(task.stem)}</p>
+
+        <div class="instruction">
+          Выберите ровно три правильных утверждения.
+        </div>
+
+        <div class="options">
+          ${task.options.map((option, index) => {
+            const number = index + 1;
+            const isSelected = selected.includes(number);
+
+            return `
+              <label class="option ${isSelected ? "selected" : ""}">
+                <input
+                  type="checkbox"
+                  class="task-checkbox"
+                  data-task="${task.n}"
+                  value="${number}"
+                  ${isSelected ? "checked" : ""}
+                  ${checked ? "disabled" : ""}
+                >
+                <span><b>${number})</b> ${escapeHTML(option)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="actions">
+          <button
+            class="check"
+            onclick="checkTask(${task.n})"
+            ${checked ? "disabled" : ""}
+          >
+            ${checked ? "Проверено" : "Проверить"}
+          </button>
+        </div>
+
+        <div
+          class="feedback ${checked ? "show" : ""} ${correct ? "good" : "bad"}"
+          id="feedback-${task.n}"
+        >
+          ${checked
+            ? (correct
+                ? "✓ Верно! Правильный ответ: " + task.answer
+                : "✗ Есть ошибка. Правильный ответ: " + task.answer)
+            : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".task-checkbox").forEach(checkbox => {
+    checkbox.addEventListener("change", function() {
+      const taskNumber = this.dataset.task;
+
+      if (!savedProgress[taskNumber]) {
+        savedProgress[taskNumber] = {
+          selected: [],
+          checked: false,
+          correct: false
+        };
+      }
+
+      const selected = Array.from(
+        document.querySelectorAll(
+          `.task-checkbox[data-task="${taskNumber}"]:checked`
+        )
+      ).map(item => Number(item.value));
+
+      if (selected.length > 3) {
+        this.checked = false;
+        alert("Можно выбрать не более трёх вариантов ответа.");
+        return;
+      }
+
+      savedProgress[taskNumber].selected = selected;
+      saveProgress();
+      updateStats();
+    });
+  });
+
+  updateStats();
+}
 </script>
 </body>
 </html>
