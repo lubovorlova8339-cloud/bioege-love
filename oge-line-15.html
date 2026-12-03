@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ОГЭ · Линия 15 — БИОЕГЭ с Любовью</title>
+
 <style>
 :root {
   --green:#315f49;
@@ -17,29 +19,42 @@
   --success:#e7f3e9;
   --error:#fae9e6;
 }
-*{box-sizing:border-box}
-body{
+
+* { box-sizing:border-box; }
+
+body {
   margin:0;
   background:var(--cream);
   color:var(--text);
   font-family:Arial,sans-serif;
   line-height:1.55;
 }
-header{
+
+header {
   background:var(--green);
   color:white;
   text-align:center;
   padding:35px 20px;
 }
-.brand{
+
+.brand {
   color:#e7d5a5;
   font-weight:bold;
   letter-spacing:2px;
   font-size:14px;
 }
-header h1{margin:12px 0 5px;font-size:28px}
-header p{margin:0;color:#e5eee7}
-.back-navigation{
+
+header h1 {
+  margin:12px 0 5px;
+  font-size:28px;
+}
+
+header p {
+  margin:0;
+  color:#e5eee7;
+}
+
+.back-navigation {
   max-width:1100px;
   margin:20px auto;
   padding:0 16px;
@@ -47,7 +62,8 @@ header p{margin:0;color:#e5eee7}
   gap:10px;
   flex-wrap:wrap;
 }
-.back-button{
+
+.back-button {
   display:inline-block;
   padding:10px 16px;
   background:var(--white);
@@ -57,36 +73,59 @@ header p{margin:0;color:#e5eee7}
   text-decoration:none;
   font-weight:bold;
 }
-.container{max-width:1100px;margin:20px auto;padding:0 16px}
-.stats{
+
+.back-button:hover {
+  background:#e9eee7;
+}
+
+.container {
+  max-width:1100px;
+  margin:20px auto;
+  padding:0 16px;
+}
+
+.stats {
   background:var(--white);
   border:1px solid var(--border);
   border-radius:14px;
   padding:20px;
   margin-bottom:20px;
 }
-.stats-grid{
+
+.stats-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
   text-align:center;
 }
-.stat-number{font-size:25px;font-weight:bold;color:var(--green)}
-.stat-label{font-size:13px;color:var(--muted)}
-.progress{
+
+.stat-number {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--green);
+}
+
+.stat-label {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.progress {
   height:10px;
   background:#e9e9df;
   border-radius:10px;
   overflow:hidden;
   margin-top:15px;
 }
-.progress-fill{
+
+.progress-fill {
   height:100%;
   width:0;
   background:var(--gold);
   transition:width .3s;
 }
-.toolbar{
+
+.toolbar {
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -94,7 +133,8 @@ header p{margin:0;color:#e5eee7}
   gap:10px;
   margin:20px 0;
 }
-button{
+
+button {
   border:0;
   border-radius:8px;
   padding:11px 17px;
@@ -102,52 +142,117 @@ button{
   font-weight:bold;
   font-size:14px;
 }
-.check-btn{background:var(--green);color:white}
-.secondary-btn{background:#eee9dc;color:var(--green)}
-.task-card{
+
+button:disabled {
+  opacity:.65;
+  cursor:default;
+}
+
+.check-btn {
+  background:var(--green);
+  color:white;
+  margin-top:12px;
+}
+
+.secondary-btn {
+  background:#eee9dc;
+  color:var(--green);
+  margin:3px;
+}
+
+.task-card {
   background:var(--white);
   border:1px solid var(--border);
   border-radius:13px;
   padding:20px;
   margin-bottom:14px;
 }
-.task-title{
+
+.task-title {
   color:var(--green);
   font-weight:bold;
   margin-bottom:12px;
 }
-.question{font-size:16px;margin-bottom:15px}
-.option{
+
+.question {
+  font-size:16px;
+  margin-bottom:15px;
+}
+
+.option {
   display:flex;
   gap:10px;
   padding:9px 10px;
   border-radius:7px;
   cursor:pointer;
 }
-.option:hover{background:#f4f3eb}
-.option input{accent-color:var(--green);margin-top:5px}
-.feedback{
+
+.option:hover {
+  background:#f4f3eb;
+}
+
+.option input {
+  accent-color:var(--green);
+  margin-top:5px;
+}
+
+.feedback {
   margin-top:12px;
   padding:10px;
   border-radius:8px;
   display:none;
 }
-.feedback.correct{display:block;background:var(--success)}
-.feedback.wrong{display:block;background:var(--error)}
-.task-card.done{border-color:#9bbda2}
-footer{
+
+.feedback.correct {
+  display:block;
+  background:var(--success);
+}
+
+.feedback.wrong {
+  display:block;
+  background:var(--error);
+}
+
+.task-card.done {
+  border-color:#9bbda2;
+}
+
+.notice {
+  background:#f0ede3;
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:14px 16px;
+  margin:25px 0;
+  font-size:14px;
+}
+
+#summary {
+  margin-top:25px;
+}
+
+footer {
   text-align:center;
   color:var(--muted);
   padding:30px 15px;
   font-size:13px;
 }
-@media(max-width:600px){
-  header h1{font-size:22px}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .task-card{padding:15px}
+
+@media(max-width:600px) {
+  header h1 { font-size:22px; }
+
+  .stats-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .task-card { padding:15px; }
+
+  .toolbar {
+    align-items:flex-start;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <nav class="back-navigation">
@@ -162,30 +267,64 @@ footer{
 </header>
 
 <main class="container">
+
   <section class="stats">
     <div class="stats-grid">
-      <div><div class="stat-number" id="checked">0</div><div class="stat-label">Проверено</div></div>
-      <div><div class="stat-number" id="correct">0</div><div class="stat-label">Верных ответов</div></div>
-      <div><div class="stat-number" id="accuracy">0%</div><div class="stat-label">Точность</div></div>
-      <div><div class="stat-number" id="total">195</div><div class="stat-label">Всего заданий</div></div>
+      <div>
+        <div class="stat-number" id="checked">0</div>
+        <div class="stat-label">Проверено</div>
+      </div>
+
+      <div>
+        <div class="stat-number" id="correct">0</div>
+        <div class="stat-label">Верных ответов</div>
+      </div>
+
+      <div>
+        <div class="stat-number" id="accuracy">0%</div>
+        <div class="stat-label">Точность</div>
+      </div>
+
+      <div>
+        <div class="stat-number" id="total">0</div>
+        <div class="stat-label">Всего заданий</div>
+      </div>
     </div>
-    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
   </section>
 
   <div class="toolbar">
     <strong>Выбирай один правильный ответ в каждом задании.</strong>
+
     <div>
-      <button class="secondary-btn" onclick="showSummary()">Итоговый результат</button>
-      <button class="secondary-btn" onclick="resetAll()">Сбросить прогресс</button>
+      <button class="secondary-btn" onclick="showSummary()">
+        Итоговый результат
+      </button>
+
+      <button class="secondary-btn" onclick="resetAll()">
+        Сбросить прогресс
+      </button>
     </div>
   </div>
 
   <div id="tasks"></div>
+
   <div id="summary"></div>
+
+  <div class="notice">
+    Некоторые задания содержат устаревшие экзаменационные формулировки.
+    Они предназначены для тренировки по материалам экзамена и не являются
+    рекомендациями по оказанию первой помощи.
+  </div>
+
 </main>
 
 <footer>
-  Тренажёр подготовлен для практики по теме «Физиология человека» · БИОЕГЭ с Любовью
+  Тренажёр подготовлен для практики по теме «Физиология человека» ·
+  БИОЕГЭ с Любовью
 </footer>
 
 <script>
@@ -193,6 +332,7 @@ footer{
 Формат задания:
 [текст вопроса, "вариант 1~вариант 2~вариант 3~вариант 4", номер ответа]
 */
+
 const tasks = [
 ["При активной физической работе в первую очередь расходуются запасы","мышечных белков~минеральных солей~подкожного жира~гликогена в мышцах",4],
 ["Рецепторы, воспринимающие свет, находятся в","радужке~сетчатке~хрусталике~стекловидном теле",2],
@@ -244,7 +384,6 @@ const tasks = [
 ["Какую функцию выполняет лимфатическая система?","транспортирует продукты распада~транспортирует газы~синтезирует органические вещества~обеспечивает возврат тканевой жидкости и веществ в кровь",4],
 ["В каких сосудах наблюдается наименьшая скорость движения крови?","капиллярах кожи~нижней полой вене~бедренной артерии~лёгочной вене",1],
 ["Какие образования глаза позволяют человеку различать цвета?","колбочки~палочки~хрусталик и роговица~стекловидное тело и радужка",1],
-
 ["У человека, в отличие от других животных,","развита вторая сигнальная система~клетки лишены жёсткой оболочки~есть бесполое размножение~две пары конечностей",1],
 ["На каком этапе сердечного цикла возникает максимальное артериальное давление?","расслабление желудочков~сокращение желудочков~расслабление предсердий~сокращение предсердий",2],
 ["Какие образования глаза позволяют человеку видеть в сумеречное время?","колбочки~роговица и стекловидное тело~хрусталик и радужка~палочки",4],
@@ -340,6 +479,7 @@ const tasks = [
 ["Центры, регулирующие работу органов пищеварения у человека, расположены в","мозжечке~среднем мозге~продолговатом мозге~больших полушариях головного мозга",3],
 ["Никулин в книге «Почти серьёзно» рассказывает, что во время ленинградской блокады бойцы потеряли способность видеть в сумерках и только приём рыбьего жира им помог. У них был недостаток витамина","А~В1~С~D",1],
 ["Роль посредника между кровью и клеткой тела человека выполняет","плазма~лимфа~клеточная мембрана~тканевая жидкость",4],
+
 ["Как называют наследственное заболевание, при котором человек не различает цвета?","гемофилия~дальтонизм~гиподинамия~аллергия",2],
 ["Перерождение клеток печени в клетки соединительной ткани под воздействием алкоголя приводит к","прекращению жирового обмена~нарушению минерального обмена в организме~уменьшению размеров печени~снижению барьерной функции печени",4],
 ["Что из перечисленного лежит в основе работы нервной системы человека?","рассудочная деятельность~восприятие сигналов внешней среды~мышление и речь~рефлекс",4],
@@ -391,11 +531,7 @@ const tasks = [
 ["Расщепление клетчатки при участии микроорганизмов у человека происходит в","железах желудка~толстой кишке~двенадцатиперстной кишке~тонкой кишке",2],
 ["При возбуждении симпатической нервной системы у человека","замедляется и ослабляется частота сердечных сокращений~возрастает концентрация глюкозы в крови~усиливается сокращение стенки тонкого кишечника~происходит сужение бронхов",2]
 ];
-  
 
-<div id="summary"></div>
-
-<script>
 const STORAGE_KEY = "ogeLine15Progress_v1";
 let progress = {};
 
@@ -486,11 +622,11 @@ function checkTask(n) {
   renderTasks();
 }
 
-
 function updateStats() {
   const checked = Object.values(progress).filter(item => item.checked);
   const correct = checked.filter(item => item.correct).length;
   const total = tasks.length;
+
   const accuracy = checked.length
     ? Math.round(correct / checked.length * 100)
     : 0;
@@ -504,29 +640,29 @@ function updateStats() {
     (checked.length / total * 100) + "%";
 }
 
-
-  document.getElementById("stats").innerHTML = `
-    <div>Выполнено: ${checked.length} из ${total}</div>
-    <div>Правильных ответов: ${correct}</div>
-    <div>Точность: ${checked.length ? Math.round(correct / checked.length * 100) : 0}%</div>
-    <div class="progress-track">
-      <div class="progress-fill" style="width:${checked.length / total * 100}%"></div>
-    </div>
-  `;
-}
-
 function showSummary() {
   const checked = Object.values(progress).filter(item => item.checked);
   const correct = checked.filter(item => item.correct).length;
+  const total = tasks.length;
+
+  const accuracy = checked.length
+    ? Math.round(correct / checked.length * 100)
+    : 0;
 
   document.getElementById("summary").innerHTML = `
     <div class="task-card">
-      <h2>Результаты тренировки</h2>
-      <p>Выполнено заданий: ${checked.length} из ${tasks.length}</p>
+      <h2 style="color:var(--green)">Результаты тренировки</h2>
+      <p>Выполнено заданий: ${checked.length} из ${total}</p>
       <p>Правильных ответов: ${correct}</p>
-      <p>Точность: ${checked.length ? Math.round(correct / checked.length * 100) : 0}%</p>
+      <p>Ошибок: ${checked.length - correct}</p>
+      <p>Точность: ${accuracy}%</p>
     </div>
   `;
+
+  document.getElementById("summary").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 function resetAll() {
@@ -535,11 +671,12 @@ function resetAll() {
     localStorage.removeItem(STORAGE_KEY);
     document.getElementById("summary").innerHTML = "";
     renderTasks();
+    window.scrollTo({top:0, behavior:"smooth"});
   }
 }
 
 renderTasks();
 </script>
-</body>
-</html>  
 
+</body>
+</html>
