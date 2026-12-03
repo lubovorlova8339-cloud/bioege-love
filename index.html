@@ -3,321 +3,651 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>БИОЕГЭ с Любовью — репетитор по биологии</title>
+
+<title>БИОЕГЭ с Любовью — биология с пониманием</title>
+<meta name="description" content="Подготовка к ОГЭ и ЕГЭ по биологии. Авторские материалы, интерактивные лаборатории и понятные объяснения.">
 
 <style>
+:root {
+  --green: #174c35;
+  --green-light: #287344;
+  --lime: #a7d86d;
+  --lime-pale: #edf6df;
+  --gold: #f3c75b;
+  --coral: #f2a5a0;
+  --cream: #fffdf7;
+  --dark: #263c30;
+  --muted: #68766b;
+  --white: #ffffff;
+  --border: #e8e9dc;
+  --shadow: 0 12px 35px rgba(32, 75, 48, .09);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background: #fffdf8;
-  color: #294333;
+  background: var(--cream);
+  color: var(--dark);
   line-height: 1.65;
 }
 
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ШАПКА */
+
 header {
-  background: white;
-  padding: 14px 7%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 6%;
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #eee7d5;
+  gap: 25px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand img {
-  width: 85px;
-  height: 85px;
+  width: 65px;
+  height: 65px;
   object-fit: contain;
 }
 
 .brand h1 {
   font-family: Georgia, serif;
-  color: #17602f;
-  font-size: 25px;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--green);
 }
 
 .brand p {
-  color: #a5873d;
-  font-size: 14px;
+  color: #a17b2c;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 nav {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 19px;
 }
 
 nav a {
-  color: #31543c;
   text-decoration: none;
+  font-size: 14px;
   font-weight: bold;
+  color: var(--green);
+  transition: .2s;
 }
 
-.hero {
-  display: flex;
+nav a:hover {
+  color: #8aa94b;
+}
+
+.nav-contact {
+  background: var(--green);
+  color: white !important;
+  padding: 10px 17px;
+  border-radius: 30px;
+}
+
+.nav-contact:hover {
+  background: var(--green-light);
+}
+
+/* ОБЩИЕ ЭЛЕМЕНТЫ */
+
+.container {
+  width: min(1150px, 88%);
+  margin: auto;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--green-light);
+  background: var(--lime-pale);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 17px;
+}
+
+.section-description {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 50px;
-  padding: 65px 8%;
-  background: #f5f3e9;
+  gap: 8px;
+  background: var(--green);
+  color: white;
+  padding: 14px 23px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid var(--green);
+  transition: .25s;
 }
 
-.hero-text {
-  max-width: 570px;
+.button:hover {
+  background: var(--green-light);
+  border-color: var(--green-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(23, 76, 53, .16);
+}
+
+.button-light {
+  background: white;
+  color: var(--green);
+  border-color: white;
+}
+
+.button-light:hover {
+  background: var(--lime-pale);
+  border-color: var(--lime-pale);
+  color: var(--green);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--green);
+  border-color: #b6cba8;
+}
+
+.button-outline:hover {
+  background: var(--lime-pale);
+  color: var(--green);
+  border-color: var(--lime);
+}
+
+/* ПЕРВЫЙ ЭКРАН */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(243, 199, 91, .23), transparent 25%),
+    radial-gradient(circle at 90% 85%, rgba(167, 216, 109, .35), transparent 28%),
+    #f0f5e9;
+  padding: 75px 0 85px;
+}
+
+.hero-inner {
+  max-width: 1150px;
+  width: 88%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-label {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.04);
 }
 
 .hero h2 {
   font-family: Georgia, serif;
-  font-size: 39px;
-  line-height: 1.2;
-  color: #205535;
-  margin-bottom: 22px;
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.08;
+  color: var(--green);
+  margin-bottom: 24px;
+  letter-spacing: -1.5px;
 }
 
-.hero p {
+.hero h2 span {
+  color: #79a943;
+}
+
+.hero-text > p {
+  max-width: 560px;
   font-size: 18px;
+  color: #526457;
   margin-bottom: 18px;
 }
 
-.hero img {
-  width: 340px;
-  max-width: 100%;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px #00000018;
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
 }
 
-.button {
-  display: inline-block;
-  background: #23613b;
-  color: white;
-  padding: 13px 25px;
-  border-radius: 7px;
-  text-decoration: none;
-  margin-top: 12px;
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 30px;
+  color: #536b57;
+  font-size: 13px;
   font-weight: bold;
-  transition: 0.2s;
 }
 
-.button:hover {
-  background: #17452a;
-  transform: translateY(-2px);
+.hero-facts span::before {
+  content: "✓";
+  color: #79a943;
+  margin-right: 7px;
 }
 
-section {
-  padding: 55px 8%;
-}
-
-section h2 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: #205535;
-  margin-bottom: 25px;
-}
-
-.about {
-  max-width: 1100px;
+.hero-photo {
+  position: relative;
+  max-width: 420px;
   margin: auto;
 }
 
-.about-intro {
-  background: #f5f3e9;
-  border-left: 4px solid #a5873d;
-  padding: 25px 30px;
-  border-radius: 10px;
-  margin-bottom: 30px;
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 5% -5% -5% 5%;
+  background: var(--gold);
+  border-radius: 45% 45% 25% 25%;
+  transform: rotate(4deg);
 }
 
-.about-intro p {
-  font-size: 18px;
-  margin-bottom: 12px;
+.hero-photo::after {
+  content: "🧬";
+  position: absolute;
+  right: -25px;
+  top: 20px;
+  font-size: 48px;
+  background: white;
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
 }
 
-.about-lead {
+.hero-photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 45% 45% 18px 18px;
+  box-shadow: var(--shadow);
+}
+
+/* ПОЛОСА С НАПРАВЛЕНИЯМИ */
+
+.quick-facts {
+  background: var(--green);
+  color: white;
+  padding: 24px 0;
+}
+
+.quick-facts-inner {
+  width: min(1100px, 88%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.quick-fact strong {
+  display: block;
   font-family: Georgia, serif;
   font-size: 25px;
-  color: #205535;
+  color: var(--gold);
+}
+
+.quick-fact span {
+  font-size: 13px;
+  color: #e3ecdf;
+}
+
+/* КУРСЫ ОГЭ И ЕГЭ */
+
+.courses {
+  background: white;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading .section-description {
+  margin: auto;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.course-card {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  border-radius: 24px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: .25s;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.course-oge {
+  background: #e7f2dc;
+}
+
+.course-ege {
+  background: #fff0cf;
+}
+
+.course-icon {
+  font-size: 43px;
   margin-bottom: 15px;
 }
 
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-  margin: 30px 0;
-}
-
-.about-stat {
-  background: white;
-  border: 1px solid #e8dfc9;
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-}
-
-.about-stat strong {
-  display: block;
+.course-card h3 {
   font-family: Georgia, serif;
   font-size: 34px;
-  color: #23613b;
+  margin-bottom: 5px;
+  color: var(--green);
 }
 
-.about-stat span {
-  color: #6b746b;
+.course-subtitle {
+  font-weight: bold;
+  color: #71834f;
+  margin-bottom: 15px;
+}
+
+.course-card p {
+  color: #536457;
+  max-width: 420px;
+  margin-bottom: 22px;
+}
+
+.course-card .button {
+  margin-top: auto;
+}
+
+.course-decoration {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  font-size: 100px;
+  opacity: .13;
+  pointer-events: none;
+}
+
+/* ПРЕИМУЩЕСТВА */
+
+.advantages {
+  background: #f6f7ed;
+}
+
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.advantage-card {
+  background: white;
+  padding: 25px 22px;
+  border-radius: 18px;
+  border: 1px solid #e8eadc;
+  transition: .25s;
+}
+
+.advantage-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.advantage-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: var(--lime-pale);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.advantage-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.advantage-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ЛАБОРАТОРИИ */
+
+.laboratories {
+  background: white;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 38px;
+}
+
+.lab-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  transition: .25s;
+}
+
+.lab-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.lab-visual {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+}
+
+.lab-visual.cell {
+  background: #e9f4dc;
+}
+
+.lab-visual.photo {
+  background: #fff0ce;
+}
+
+.lab-visual.mitosis {
+  background: #fce8e7;
+}
+
+.lab-content {
+  padding: 23px;
+}
+
+.lab-content h3 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 21px;
+  margin-bottom: 9px;
+}
+
+.lab-content p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 70px;
+  margin-bottom: 17px;
+}
+
+.lab-content .button {
+  padding: 11px 17px;
   font-size: 14px;
 }
 
-.about-heading {
-  margin-top: 38px;
-  margin-bottom: 20px;
-}
-
-.about-quote {
-  background: #f5f3e9;
-  border-radius: 12px;
-  padding: 28px;
-  margin-top: 30px;
-  text-align: center;
-  border: 1px solid #e8dfc9;
-}
-
-.about-quote strong {
-  color: #205535;
-  font-family: Georgia, serif;
-  font-size: 22px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 22px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border: 1px solid #e8dfc9;
-  border-radius: 12px;
-}
-
-.card h3 {
-  color: #987b36;
-  margin-bottom: 12px;
-}
-
-.card p {
-  margin-bottom: 10px;
-}
+/* АВТОРСКИЕ МАТЕРИАЛЫ */
 
 .materials {
   background: #f5f3e9;
 }
 
-/* Интерактивная модель клетки */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
 
-.cell-promo {
-  max-width: 950px;
-  margin: 45px auto;
-  padding: 28px;
-  border: 1px solid #dce9dc;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #ffffff, #f1f7ef);
-  box-shadow: 0 8px 25px rgba(39, 83, 48, 0.08);
-  display: flex;
-  align-items: center;
+.material-card {
+  background: white;
+  padding: 26px;
+  border-radius: 18px;
+  border: 1px solid #e8dfc9;
+}
+
+.material-card .material-icon {
+  font-size: 32px;
+  margin-bottom: 13px;
+}
+
+.material-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.material-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* БАНК ЗАДАНИЙ */
+
+.task-bank {
+  background: white;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 25px;
-  flex-wrap: wrap;
-}
-
-.cell-promo-icon {
-  font-size: 65px;
-  min-width: 85px;
-  text-align: center;
-}
-
-.cell-promo-content {
-  flex: 1;
-  min-width: 220px;
-}
-
-.cell-promo h2 {
-  color: #245b38;
-  margin: 0 0 12px;
-  font-size: 25px;
-}
-
-.cell-promo p {
-  color: #526457;
-  line-height: 1.6;
-  margin: 0 0 18px;
-}
-
-.cell-promo a {
-  display: inline-block;
-  background: #287344;
-  color: white;
-  text-decoration: none;
-  padding: 12px 25px;
-  border-radius: 10px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-.cell-promo a:hover {
-  background: #1d542f;
-  transform: translateY(-2px);
-}
-
-.cell-promo-label {
-  color: #a17b2c;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-}
-
-/* Банк заданий */
-
-#task-bank {
-  background: #fffdf8;
-}
-
-.bank-intro {
-  max-width: 750px;
-  margin-bottom: 25px;
+  margin-top: 38px;
 }
 
 .bank-card {
-  background: white;
-  border: 1px solid #e8dfc9;
-  border-radius: 14px;
-  padding: 30px;
+  padding: 35px;
+  border-radius: 23px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-height: 330px;
+  transition: .25s;
 }
 
-.bank-card h3 {
-  color: #205535;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  margin-bottom: 12px;
+.bank-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.bank-oge {
+  background: #eaf3df;
+}
+
+.bank-ege {
+  background: #fcebd0;
 }
 
 .bank-icon {
-  font-size: 38px;
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+
+.bank-card h3 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 29px;
   margin-bottom: 12px;
+}
+
+.bank-card p {
+  color: #59695b;
+  margin-bottom: 15px;
 }
 
 .bank-card .button {
@@ -325,71 +655,465 @@ section h2 {
 }
 
 .bank-note {
-  color: #7b806f;
+  font-size: 12px;
+  color: #79816e !important;
+  margin-top: 15px;
+  margin-bottom: 0 !important;
+}
+
+/* ОБО МНЕ */
+
+.about {
+  background: #f5f7ed;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-photo {
+  position: relative;
+  max-width: 350px;
+  margin: auto;
+}
+
+.about-photo img {
+  width: 100%;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.about-photo::before {
+  content: "";
+  position: absolute;
+  inset: 15px -15px -15px 15px;
+  border: 3px solid var(--gold);
+  border-radius: 24px;
+  z-index: 0;
+}
+
+.about-photo img {
+  position: relative;
+  z-index: 1;
+}
+
+.about-text h2 {
+  font-family: Georgia, serif;
+  color: var(--green);
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.about-text p {
+  color: #5a695d;
+  margin-bottom: 14px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.about-stat {
+  background: white;
+  padding: 16px 10px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.about-stat strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  color: var(--green);
+}
+
+.about-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ОБРАЗОВАНИЕ И МЕТОДИКА */
+
+.credentials {
+  background: white;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.credential-card {
+  padding: 28px;
+  background: #f7f8f0;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+
+.credential-card h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.credential-card p {
+  color: #5b6b5d;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.credential-card strong {
+  color: var(--green);
+}
+
+.method-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.method-item {
+  padding: 20px;
+  border-radius: 16px;
+  background: #f1f6e8;
+}
+
+.method-item h3 {
+  color: var(--green);
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.method-item p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* РЕЗУЛЬТАТЫ */
+
+.results {
+  background: #fff7e4;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.result-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid #f0e5c7;
+}
+
+.result-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.result-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ПОСТУПЛЕНИЕ */
+
+.admissions {
+  background: white;
+}
+
+.admission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.admission-card {
+  background: #f5f7ed;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+}
+
+.admission-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.admission-card p {
+  color: var(--muted);
   font-size: 13px;
+}
+
+/* ЦИТАТА */
+
+.quote-section {
+  background: #f5f3e9;
+  padding: 65px 0;
+}
+
+.quote-box {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  background: white;
+  border-radius: 25px;
+  padding: 40px;
+  border: 1px solid #e8dfc9;
+  box-shadow: var(--shadow);
+}
+
+.quote-box h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.quote-box p {
+  color: #617064;
+  margin-bottom: 12px;
+}
+
+.quote-signature {
+  display: inline-block;
+  color: #a17b2c;
+  font-family: Georgia, serif;
+  font-size: 23px;
   margin-top: 12px;
 }
 
-footer {
-  background: #214d38;
+/* КОНТАКТЫ */
+
+.contacts {
+  background: var(--green);
   color: white;
   text-align: center;
-  padding: 30px 15px;
+  padding: 75px 0;
+}
+
+.contacts .section-label {
+  background: rgba(255,255,255,.13);
+  color: var(--gold);
+}
+
+.contacts h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  margin-bottom: 16px;
+}
+
+.contacts p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #e1ecdf;
+  font-size: 17px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+  background: #123b29;
+  color: white;
+  padding: 30px 6%;
+  text-align: center;
+}
+
+footer p {
+  margin-bottom: 7px;
 }
 
 footer a {
-  color: #f0d99b;
+  color: var(--gold);
+  text-decoration: none;
 }
 
-@media (max-width: 600px) {
-  .about-intro {
-    padding: 20px;
-  }
-
-  .about-lead {
-    font-size: 21px;
-  }
-
-  .about-stat {
-    padding: 16px;
-  }
-
-  .about-quote {
-    padding: 20px;
-  }
-
-  .cell-promo {
-    margin: 25px 12px;
-    padding: 22px;
-  }
+footer a:hover {
+  text-decoration: underline;
 }
 
-@media (max-width: 750px) {
-  header {
-    justify-content: center;
-    gap: 15px;
+.footer-small {
+  color: #c3d3c4;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 950px) {
+  .header-inner {
+    flex-direction: column;
   }
 
   nav {
     justify-content: center;
   }
 
+  .hero-inner {
+    gap: 35px;
+  }
+
+  .advantage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lab-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 10px 4%;
+  }
+
+  .brand img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  nav {
+    gap: 10px 15px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .nav-contact {
+    padding: 7px 12px;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
   .hero {
-    flex-direction: column;
+    padding: 48px 0 55px;
+  }
+
+  .hero-inner {
+    width: 90%;
+    grid-template-columns: 1fr;
     text-align: center;
-    padding: 40px 6%;
+    gap: 40px;
   }
 
   .hero h2 {
-    font-size: 30px;
+    font-size: 39px;
   }
 
-  .hero img {
-    width: 290px;
+  .hero-text > p {
+    font-size: 16px;
   }
 
-  section {
-    padding: 40px 6%;
+  .hero-buttons,
+  .hero-facts {
+    justify-content: center;
+  }
+
+  .hero-photo {
+    width: 75%;
+    max-width: 310px;
+  }
+
+  .hero-photo::after {
+    width: 60px;
+    height: 60px;
+    font-size: 35px;
+    right: -17px;
+  }
+
+  .quick-facts-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .course-grid,
+  .bank-grid,
+  .about-grid,
+  .credentials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .bank-card {
+    padding: 27px;
+  }
+
+  .advantage-grid,
+  .lab-grid,
+  .material-grid,
+  .results-grid,
+  .admission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 280px;
+  }
+
+  .about-text h2 {
+    font-size: 31px;
+  }
+
+  .quote-box {
+    padding: 27px 20px;
+  }
+
+  .quote-box h2 {
+    font-size: 25px;
+  }
+
+  .contacts {
+    padding: 60px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -397,188 +1121,607 @@ footer a {
 
 <body>
 
-<header>
-  <div class="brand">
-    <img src="Логотип для _БИОЕГЭ с Любовью_.png"
-         alt="Логотип БИОЕГЭ с Любовью">
-    <div>
-      <h1>БИОЕГЭ с Любовью</h1>
-      <p>Биология • ОГЭ • ЕГЭ</p>
-    </div>
-  </div>
+<!-- ШАПКА -->
 
-  <nav>
-    <a href="#about">Обо мне</a>
-    <a href="#lessons">Занятия</a>
-    <a href="#materials">Материалы</a>
-    <a href="#task-bank">Банк заданий</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
+<header>
+  <div class="header-inner">
+
+    <a class="brand" href="./index.html">
+      <img src="Логотип для _БИОЕГЭ с Любовью_.png"
+           alt="Логотип БИОЕГЭ с Любовью">
+      <div>
+        <h1>БИОЕГЭ с Любовью</h1>
+        <p>БИОЛОГИЯ • ОГЭ • ЕГЭ</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#lessons">Подготовка</a>
+      <a href="#materials">Материалы</a>
+      <a href="#task-bank">Банк заданий</a>
+      <a href="#contacts" class="nav-contact">Связаться</a>
+    </nav>
+
+  </div>
 </header>
 
-<div class="hero">
-  <div class="hero-text">
-    <h2>Биология становится понятной!</h2>
-    <p>
-      Подготовка к ОГЭ и ЕГЭ по биологии.
-      Учимся понимать закономерности живой природы,
-      разбираться в сложных процессах и уверенно
-      решать экзаменационные задания.
-    </p>
-    <p>
-      <strong>Не просто учим — понимаем биологию!</strong>
-    </p>
-    <a class="button" href="https://t.me/bioege_love">
-      Связаться со мной
-    </a>
-  </div>
 
-  <img src="Профессиональный портрет биолога с ДНК-фоном.png"
-       alt="Репетитор по биологии">
+<!-- ПЕРВЫЙ ЭКРАН -->
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-text">
+
+      <div class="hero-label">
+        🌿 БИОЛОГИЯ С ПОНИМАНИЕМ
+      </div>
+
+      <h2>
+        Биология — это <span>интересно!</span>
+      </h2>
+
+      <p>
+        Подготовка к ОГЭ и ЕГЭ по биологии.
+        Разбираемся в сложных процессах, учимся мыслить
+        и уверенно решать экзаменационные задания.
+      </p>
+
+      <p>
+        <strong>
+          Не просто учим — понимаем биологию!
+        </strong>
+      </p>
+
+      <div class="hero-buttons">
+        <a class="button" href="#lessons">
+          Выбрать подготовку →
+        </a>
+
+        <a class="button button-outline" href="#materials">
+          Смотреть материалы
+        </a>
+      </div>
+
+      <div class="hero-facts">
+        <span>Преподаю с 2019 года</span>
+        <span>ОГЭ и ЕГЭ</span>
+        <span>Авторские материалы</span>
+      </div>
+
+    </div>
+
+    <div class="hero-photo">
+      <img src="Профессиональный портрет биолога с ДНК-фоном.png"
+           alt="Любовь Сергеевна — преподаватель биологии">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- КРАТКАЯ ИНФОРМАЦИЯ -->
+
+<div class="quick-facts">
+  <div class="quick-facts-inner">
+
+    <div class="quick-fact">
+      <strong>2019</strong>
+      <span>Начало преподавания</span>
+    </div>
+
+    <div class="quick-fact">
+      <strong>93</strong>
+      <span>Лучший результат ЕГЭ</span>
+    </div>
+
+    <div class="quick-fact">
+      <strong>44</strong>
+      <span>Лучший результат ОГЭ</span>
+    </div>
+
+    <div class="quick-fact">
+      <strong>8–11</strong>
+      <span>Классы</span>
+    </div>
+
+  </div>
 </div>
 
-<section id="about">
-  <div class="about">
 
-    <h2>Обо мне</h2>
+<!-- НАПРАВЛЕНИЯ ПОДГОТОВКИ -->
 
-    <div class="about-intro">
-      <p class="about-lead">
-        Биология с пониманием.
-        Подготовка с поддержкой.
-      </p>
-      <p>
-        Меня зовут Любовь Сергеевна.
-        Я преподаватель биологии и автор проекта
-        «БИОЕГЭ с Любовью».
-      </p>
-      <p>
-        Преподаю с 2019 года. Помогаю школьникам
-        8–11 классов разобраться в биологии,
-        научиться самостоятельно мыслить
-        и уверенно готовиться к ОГЭ и ЕГЭ.
-      </p>
-      <p>
-        Работаю очно и онлайн, индивидуально
-        и в мини-группах.
+<section class="section courses" id="lessons">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ВЫБИРАЙ СВОЮ ЦЕЛЬ</div>
+      <h2 class="section-title">С чего начнём подготовку?</h2>
+      <p class="section-description">
+        Последовательно изучаем биологию, закрепляем теорию
+        и учимся применять знания на экзамене.
       </p>
     </div>
 
-    <div class="about-stats">
-      <div class="about-stat">
-        <strong>2019</strong>
-        <span>Год начала преподавания</span>
+    <div class="course-grid">
+
+      <div class="course-card course-oge">
+        <div class="course-icon">📗</div>
+        <h3>ОГЭ</h3>
+        <div class="course-subtitle">Подготовка для 8–9 классов</div>
+
+        <p>
+          Разбираем основы биологии, изучаем
+          строение живых организмов, решаем задания
+          и учимся работать с практической частью.
+        </p>
+
+        <a class="button" href="./bank-oge.html">
+          Перейти к подготовке →
+        </a>
+
+        <div class="course-decoration">🌱</div>
       </div>
-      <div class="about-stat">
-        <strong>93</strong>
-        <span>Лучший результат ЕГЭ</span>
+
+      <div class="course-card course-ege">
+        <div class="course-icon">🧬</div>
+        <h3>ЕГЭ</h3>
+        <div class="course-subtitle">Подготовка для 10–11 классов</div>
+
+        <p>
+          Углублённая теория, сложные биологические процессы,
+          генетика, эволюция и отработка заданий
+          первой и второй частей.
+        </p>
+
+        <a class="button" href="./bank-ege.html">
+          Перейти к подготовке →
+        </a>
+
+        <div class="course-decoration">🔬</div>
       </div>
-      <div class="about-stat">
-        <strong>44</strong>
-        <span>Лучший результат ОГЭ</span>
-      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ПРЕИМУЩЕСТВА -->
+
+<section class="section advantages">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">МОЙ ПОДХОД</div>
+      <h2 class="section-title">Биология с пониманием</h2>
+      <p class="section-description">
+        Важно не просто запомнить определение,
+        а разобраться, как и почему работает живой организм.
+      </p>
     </div>
 
-    <h2 class="about-heading">
-      Образование и профессиональное развитие
-    </h2>
+    <div class="advantage-grid">
 
-    <div class="cards">
-      <div class="card">
-        <h3>Высшее образование</h3>
-        <p><strong>Южный федеральный университет (ЮФУ)</strong></p>
-        <p>2017 — бакалавриат, профиль «Биология и химия».</p>
-        <p>2019 — магистратура, педагогическое образование.</p>
+      <div class="advantage-card">
+        <div class="advantage-icon">🧠</div>
+        <h3>Понимание</h3>
+        <p>
+          Разбираем механизмы и закономерности,
+          а не ограничиваемся заучиванием определений.
+        </p>
       </div>
 
-      <div class="card">
-        <h3>Повышение квалификации</h3>
+      <div class="advantage-card">
+        <div class="advantage-icon">🔬</div>
+        <h3>Визуализация</h3>
+        <p>
+          Используем схемы, рисунки, модели
+          и интерактивные лаборатории.
+        </p>
+      </div>
+
+      <div class="advantage-card">
+        <div class="advantage-icon">📚</div>
+        <h3>Практика</h3>
+        <p>
+          Работаем с авторскими листами,
+          практикумами и экзаменационными заданиями.
+        </p>
+      </div>
+
+      <div class="advantage-card">
+        <div class="advantage-icon">💚</div>
+        <h3>Поддержка</h3>
+        <p>
+          Учимся в комфортном темпе, обсуждаем ошибки
+          и отслеживаем собственный прогресс.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ИНТЕРАКТИВНЫЕ ЛАБОРАТОРИИ -->
+
+<section class="section laboratories">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ИЗУЧАЙ И ИССЛЕДУЙ</div>
+      <h2 class="section-title">Моя биологическая лаборатория</h2>
+      <p class="section-description">
+        Биологические процессы становятся понятнее,
+        когда их можно рассмотреть и изучить.
+      </p>
+    </div>
+
+    <div class="lab-grid">
+
+      <div class="lab-card">
+        <div class="lab-visual cell">🔬</div>
+        <div class="lab-content">
+          <h3>Модель клетки</h3>
+          <p>
+            Изучай строение растительной и животной клетки,
+            знакомься с органоидами и их функциями.
+          </p>
+          <a class="button" href="./cell.html">
+            Открыть модель →
+          </a>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-visual photo">🌿</div>
+        <div class="lab-content">
+          <h3>Фотосинтез</h3>
+          <p>
+            Изучи световую фазу: фотолиз воды,
+            фотосистемы, перенос электронов,
+            образование АТФ и НАДФ·Н.
+          </p>
+          <a class="button" href="./photosynthesis.html">
+            Открыть лабораторию →
+          </a>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-visual mitosis">🧫</div>
+        <div class="lab-content">
+          <h3>Митоз</h3>
+          <p>
+            Изучи интерфазу, профазу, метафазу,
+            анафазу, телофазу и цитокинез.
+          </p>
+          <a class="button" href="./mitosis.html">
+            Открыть лабораторию →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- АВТОРСКИЕ МАТЕРИАЛЫ -->
+
+<section class="section materials" id="materials">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">УЧИМСЯ ПО-НОВОМУ</div>
+      <h2 class="section-title">Авторские материалы</h2>
+      <p class="section-description">
+        Создаю учебные материалы, которые помогают
+        не просто запоминать информацию, а понимать биологию.
+      </p>
+    </div>
+
+    <div class="material-grid">
+
+      <div class="material-card">
+        <div class="material-icon">📝</div>
+        <h3>Рабочие листы</h3>
+        <p>
+          Практические задания для закрепления
+          и систематизации знаний по темам.
+        </p>
+      </div>
+
+      <div class="material-card">
+        <div class="material-icon">📊</div>
+        <h3>Схемы и таблицы</h3>
+        <p>
+          Наглядное объяснение сложных
+          биологических процессов и закономерностей.
+        </p>
+      </div>
+
+      <div class="material-card">
+        <div class="material-icon">🧪</div>
+        <h3>Интерактивные лаборатории</h3>
+        <p>
+          Модели и симуляции для изучения
+          строения клеток и процессов жизнедеятельности.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- БАНК ЗАДАНИЙ -->
+
+<section class="section task-bank" id="task-bank">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ТРЕНИРУЙСЯ И ПРОВЕРЯЙ СЕБЯ</div>
+      <h2 class="section-title">Банк заданий по биологии</h2>
+      <p class="section-description">
+        Выбирай экзамен и тематический тренажёр.
+        Закрепляй материал и постепенно повышай
+        уверенность в своих знаниях.
+      </p>
+    </div>
+
+    <div class="bank-grid">
+
+      <div class="bank-card bank-oge">
+        <div class="bank-icon">📘</div>
+        <h3>Банк заданий ОГЭ</h3>
+
+        <p>
+          Подготовка к основному государственному экзамену.
+          Тематические задания, проверка знаний
+          и практика по основным разделам биологии.
+        </p>
+
+        <a class="button" href="./bank-oge.html">
+          Открыть разделы ОГЭ →
+        </a>
+
+        <p class="bank-note">
+          Клетка · Растения · Животные · Человек · Экология
+        </p>
+      </div>
+
+      <div class="bank-card bank-ege">
+        <div class="bank-icon">🧬</div>
+        <h3>Банк заданий ЕГЭ</h3>
+
+        <p>
+          Углублённая подготовка к ЕГЭ-2027.
+          Тематические тренажёры, задания
+          и разбор сложных биологических процессов.
+        </p>
+
+        <a class="button" href="./bank-ege.html">
+          Открыть разделы ЕГЭ →
+        </a>
+
+        <p class="bank-note">
+          Клетка · Генетика · Ботаника · Зоология · Экология
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ОБО МНЕ -->
+
+<section class="section about" id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="about-photo">
+        <img src="Профессиональный портрет биолога с ДНК-фоном.png"
+             alt="Любовь Сергеевна — преподаватель биологии">
+      </div>
+
+      <div class="about-text">
+
+        <div class="section-label">ДАВАЙТЕ ЗНАКОМИТЬСЯ</div>
+
+        <h2>Обо мне</h2>
+
+        <p>
+          Меня зовут Любовь Сергеевна.
+          Я преподаватель биологии и автор проекта
+          «БИОЕГЭ с Любовью».
+        </p>
+
+        <p>
+          Преподаю с 2019 года. Помогаю школьникам
+          8–11 классов разобраться в биологии,
+          научиться самостоятельно мыслить
+          и уверенно готовиться к ОГЭ и ЕГЭ.
+        </p>
+
+        <p>
+          Работаю очно и онлайн, индивидуально
+          и в мини-группах.
+        </p>
+
+        <p>
+          Для меня важно, чтобы ученик не боялся
+          сложных тем, понимал материал и видел
+          собственный прогресс.
+        </p>
+
+        <div class="about-stats">
+
+          <div class="about-stat">
+            <strong>2019</strong>
+            <span>Начало преподавания</span>
+          </div>
+
+          <div class="about-stat">
+            <strong>93</strong>
+            <span>Лучший ЕГЭ</span>
+          </div>
+
+          <div class="about-stat">
+            <strong>44</strong>
+            <span>Лучший ОГЭ</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ОБРАЗОВАНИЕ -->
+
+<section class="section credentials">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ПРОФЕССИОНАЛЬНОЕ РАЗВИТИЕ</div>
+      <h2 class="section-title">Образование и обучение</h2>
+    </div>
+
+    <div class="credentials-grid">
+
+      <div class="credential-card">
+        <h3>🎓 Высшее образование</h3>
+
+        <p>
+          <strong>Южный федеральный университет (ЮФУ)</strong>
+        </p>
+
+        <p>
+          2017 — бакалавриат,
+          профиль «Биология и химия».
+        </p>
+
+        <p>
+          2019 — магистратура,
+          педагогическое образование.
+        </p>
+      </div>
+
+      <div class="credential-card">
+        <h3>📚 Повышение квалификации</h3>
+
         <p><strong>2022 · Фоксфорд</strong></p>
         <p>Подготовка к ОГЭ и ЕГЭ по биологии — 72 часа.</p>
+
         <p><strong>2025 · Татьяна Шопенская</strong></p>
         <p>Курс для учителей биологии.</p>
+
         <p><strong>2026 · Фоксфорд</strong></p>
         <p>Экспресс-курсы подготовки к ОГЭ и ЕГЭ — 16 часов.</p>
+
         <p><strong>2026</strong></p>
         <p>Всероссийская летняя школа учителей биологии — 50 часов.</p>
       </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- МЕТОДИКА -->
+
+<section class="section advantages">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">МОЯ МЕТОДИКА</div>
+      <h2 class="section-title">Понимать, а не заучивать</h2>
+      <p class="section-description">
+        Биология тесно связана с химией, физикой и математикой.
+        Учимся видеть взаимосвязи и применять знания комплексно.
+      </p>
     </div>
 
-    <h2 class="about-heading">
-      Моя методика — понимать, а не заучивать
-    </h2>
+    <div class="method-list">
 
-    <p>
-      Я убеждена, что биологию невозможно
-      по-настоящему освоить простым заучиванием
-      определений. Важно понимать механизмы,
-      видеть взаимосвязи и применять знания
-      в новых ситуациях.
-    </p>
-
-    <div class="cards">
-      <div class="card">
+      <div class="method-item">
         <h3>01. Визуализация</h3>
         <p>
           Использую авторские схемы, рисунки,
           презентации и интерактивные лаборатории.
-          Помогаю понять сложные биологические процессы.
         </p>
       </div>
 
-      <div class="card">
+      <div class="method-item">
         <h3>02. Межпредметные связи</h3>
         <p>
-          Биология тесно связана с химией,
-          физикой и математикой. Учимся видеть
-          эти связи и применять знания комплексно.
+          Учимся видеть связи биологии с химией,
+          физикой и математикой.
         </p>
       </div>
 
-      <div class="card">
+      <div class="method-item">
         <h3>03. Авторские материалы</h3>
         <p>
           Создаю собственные рабочие листы,
-          практикумы, презентации, схемы
-          и интерактивные модели.
+          практикумы, презентации и схемы.
         </p>
       </div>
 
-      <div class="card">
+      <div class="method-item">
         <h3>04. Самостоятельное мышление</h3>
         <p>
-          Разрешаю ошибаться, рассуждать,
-          задавать вопросы и обсуждать решения.
-          Мне важно настоящее понимание материала.
+          Учимся рассуждать, задавать вопросы,
+          обсуждать решения и анализировать ошибки.
         </p>
       </div>
 
-      <div class="card">
+      <div class="method-item">
         <h3>05. Психологическая поддержка</h3>
         <p>
           Помогаю справляться с неуверенностью,
-          преодолевать трудности, видеть
-          собственный прогресс и сохранять мотивацию.
+          преодолевать трудности и сохранять мотивацию.
         </p>
       </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- РЕЗУЛЬТАТЫ -->
+
+<section class="section results">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ИСТОРИИ УЧЕНИКОВ</div>
+      <h2 class="section-title">Результаты и достижения</h2>
+      <p class="section-description">
+        У каждого ученика свой старт, свой темп
+        и своя история подготовки.
+      </p>
     </div>
 
-    <h2 class="about-heading">
-      Результаты и истории учеников
-    </h2>
+    <div class="results-grid">
 
-    <div class="cards">
-      <div class="card">
+      <div class="result-card">
         <h3>ЕГЭ — 93 балла</h3>
         <p>Лучший результат ученика в 2025 году.</p>
       </div>
 
-      <div class="card">
+      <div class="result-card">
         <h3>ОГЭ — 44 балла</h3>
         <p>Лучший результат ученика в 2023 году.</p>
       </div>
 
-      <div class="card">
+      <div class="result-card">
         <h3>Пересдача ОГЭ</h3>
         <p>
           С 12 баллов на первой попытке
@@ -587,254 +1730,135 @@ footer a {
         </p>
       </div>
 
-      <div class="card">
-        <h3>Подготовка к ЕГЭ в короткий срок</h3>
+      <div class="result-card">
+        <h3>Подготовка к ЕГЭ</h3>
         <p>
           38 баллов. Ученик преодолел
           минимальный порог и получил аттестат.
         </p>
       </div>
 
-      <div class="card">
+      <div class="result-card">
         <h3>Подготовка к ОГЭ за месяц</h3>
         <p>
           Спортсменка подготовилась к экзамену,
           набрала 13 баллов и получила отметку «3».
         </p>
       </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ПОСТУПЛЕНИЕ -->
+
+<section class="section admissions">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">ДАЛЬШЕ — БОЛЬШЕ</div>
+      <h2 class="section-title">Куда поступают мои ученики</h2>
+      <p class="section-description">
+        Биология открывает дорогу к медицинским,
+        биологическим и другим естественно-научным направлениям.
+      </p>
     </div>
 
-    <h2 class="about-heading">
-      Куда поступают мои ученики
-    </h2>
+    <div class="admission-grid">
 
-    <p>
-      Мои ученики обучаются в профильных
-      химико-биологических классах,
-      медицинских колледжах и университетах.
-    </p>
-
-    <div class="cards">
-      <div class="card">
+      <div class="admission-card">
         <h3>Кубанский базовый медицинский колледж</h3>
       </div>
-      <div class="card">
+
+      <div class="admission-card">
         <h3>КубГМУ</h3>
         <p>Кубанский государственный медицинский университет.</p>
       </div>
-      <div class="card">
+
+      <div class="admission-card">
         <h3>Сеченовский университет</h3>
         <p>
           Первый Московский государственный медицинский
           университет имени И. М. Сеченова.
         </p>
       </div>
-    </div>
 
-    <div class="about-quote">
-      <strong>Я верю в каждого ученика!</strong>
+    </div>
+  </div>
+</section>
+
+
+<!-- МОИ ПРИНЦИПЫ -->
+
+<section class="quote-section">
+  <div class="container">
+
+    <div class="quote-box">
+
+      <h2>Я верю в каждого ученика! 💚</h2>
+
       <p>
         Не все приходят с одинаковым уровнем знаний,
         не у всех одинаковые возможности и скорость
         усвоения материала.
       </p>
+
       <p>
         Но каждый заслуживает внимательного отношения,
         понятных объяснений и возможности раскрыть
         свой потенциал.
       </p>
+
       <p>
         Я учу других и продолжаю учиться сама,
         потому что настоящий преподаватель
         никогда не перестаёт развиваться.
       </p>
-      <p class="about-lead">
-        БИОЕГЭ с Любовью —
-        знания, понимание и уверенность!
-      </p>
-    </div>
 
-  </div>
-</section>
-
-<section id="lessons">
-  <h2>Занятия и направления подготовки</h2>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Подготовка к ОГЭ</h3>
-      <p>
-        Системная подготовка к экзамену:
-        разбор теории, изучение биологических закономерностей,
-        решение заданий и отработка второй части.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Подготовка к ЕГЭ</h3>
-      <p>
-        Углублённое изучение биологии,
-        разбор сложных процессов, решение заданий
-        первой и второй частей экзамена.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Индивидуальные занятия</h3>
-      <p>
-        Работаем с учётом уровня знаний,
-        целей и темпа ученика.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Мини-группы</h3>
-      <p>
-        Совместная подготовка к ОГЭ,
-        обсуждение заданий и закрепление материала.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="materials" class="materials">
-  <h2>Авторские материалы</h2>
-  <p>
-    Создаю учебные материалы, которые помогают
-    не просто запоминать информацию, а понимать биологию.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Рабочие листы</h3>
-      <p>Практические задания для закрепления тем.</p>
-    </div>
-
-    <div class="card">
-      <h3>Схемы и таблицы</h3>
-      <p>Наглядное объяснение сложных биологических процессов.</p>
-    </div>
-
-    <div class="card">
-      <h3>Интерактивные лаборатории</h3>
-      <p>Модели и симуляции для изучения биологии.</p>
-    </div>
-
-    <div class="card">
-      <h3>Интерактивная лаборатория фотосинтеза</h3>
-      <p>
-        Изучи световую фазу фотосинтеза:
-        фотолиз воды, работу фотосистем,
-        перенос электронов, образование АТФ и НАДФ·Н.
-      </p>
-      <a class="button" href="./photosynthesis.html">
-        Открыть лабораторию
-      </a>
-    </div>
-
-    <div class="card">
-      <h3>Интерактивная лаборатория митоза</h3>
-      <p>
-        Изучи стадии клеточного деления:
-        интерфазу, профазу, метафазу,
-        анафазу, телофазу и цитокинез.
-      </p>
-      <a class="button" href="./mitosis.html">
-        Открыть лабораторию
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- БАНК ЗАДАНИЙ -->
-
-<section id="task-bank">
-  <h2>Банк заданий по биологии</h2>
-
-  <p class="bank-intro">
-    Выбирай экзамен и тематический тренажёр.
-    Проверяй знания, закрепляй материал
-    и готовься к экзаменам постепенно.
-  </p>
-
-  <div class="cards">
-
-    <div class="bank-card">
-      <div class="bank-icon">📘</div>
-      <h3>Банк заданий ОГЭ</h3>
-      <p>
-        Подготовка к основному государственному экзамену.
-        Тематические задания, проверка знаний
-        и практика по основным разделам биологии.
-      </p>
-      <a class="button" href="./bank-oge.html">
-        Открыть разделы ОГЭ
-      </a>
-      <p class="bank-note">
-        Клетка · Растения · Животные · Человек · Экология
-      </p>
-    </div>
-
-    <div class="bank-card">
-      <div class="bank-icon">🧬</div>
-      <h3>Банк заданий ЕГЭ</h3>
-      <p>
-        Углублённая подготовка к ЕГЭ-2027.
-        Тематические тренажёры, задания
-        и разбор сложных биологических процессов.
-      </p>
-      <a class="button" href="./bank-ege.html">
-        Открыть разделы ЕГЭ
-      </a>
-      <p class="bank-note">
-        Клетка · Генетика · Ботаника · Зоология · Экология
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ИНТЕРАКТИВНАЯ МОДЕЛЬ КЛЕТКИ -->
-
-<section>
-  <div class="cell-promo">
-    <div class="cell-promo-icon">🔬</div>
-
-    <div class="cell-promo-content">
-      <div class="cell-promo-label">
-        ИНТЕРАКТИВНАЯ БИОЛОГИЯ
+      <div class="quote-signature">
+        БИОЕГЭ с Любовью
       </div>
 
-      <h2>Интерактивная модель клетки</h2>
-
-      <p>
-        Изучай строение животной и растительной клетки.
-        Выбирай органоиды, знакомься с их особенностями
-        и проверяй свои знания!
-      </p>
-
-      <a href="./cell.html">Открыть симуляцию →</a>
     </div>
   </div>
 </section>
 
-<section id="contacts">
-  <h2>Контакты</h2>
-  <p>
-    Если вы хотите обсудить подготовку к ОГЭ или ЕГЭ,
-    напишите мне. Отвечу на вопросы и расскажу о занятиях.
-  </p>
 
-  <a class="button" href="https://t.me/bioege_love">
-    Написать в Telegram
-  </a>
+<!-- КОНТАКТЫ -->
+
+<section class="contacts" id="contacts">
+  <div class="container">
+
+    <div class="section-label">НАЧНЁМ ПОДГОТОВКУ?</div>
+
+    <h2>Давай разберёмся в биологии вместе!</h2>
+
+    <p>
+      Если вы хотите обсудить подготовку к ОГЭ или ЕГЭ,
+      напишите мне. Отвечу на вопросы и расскажу о занятиях.
+    </p>
+
+    <a class="button button-light"
+       href="https://t.me/bioege_love">
+      Написать в Telegram →
+    </a>
+
+  </div>
 </section>
 
+
+<!-- ПОДВАЛ -->
+
 <footer>
-  <p>БИОЕГЭ с Любовью</p>
+  <p><strong>БИОЕГЭ с Любовью</strong></p>
   <p>Подготовка к ОГЭ и ЕГЭ по биологии</p>
   <p>
     <a href="https://t.me/bioege_love">Telegram</a>
+  </p>
+
+  <p class="footer-small">
+    Биология с пониманием. Подготовка с поддержкой.
   </p>
 </footer>
 
