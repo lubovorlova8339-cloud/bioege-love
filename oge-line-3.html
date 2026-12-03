@@ -1,1 +1,732 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ · Линия 3 — БИОЕГЭ с Любовью</title>
+
+<style>
+:root {
+  --green: #245b42;
+  --dark: #17432f;
+  --light: #e8f1e9;
+  --gold: #d5ad4e;
+  --text: #26352c;
+  --border: #e2e9e1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5f7f1;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.55;
+}
+
+header {
+  background: linear-gradient(120deg, var(--dark), var(--green));
+  color: white;
+  padding: 27px 20px 34px;
+  border-bottom: 5px solid var(--gold);
+}
+
+.header-inner, main {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.back-link {
+  display: inline-block;
+  color: #f7e6b5;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  color: #f1d58c;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: #e0eadf;
+  margin: 0;
+}
+
+main {
+  padding: 0 16px;
+  margin: 25px auto 60px;
+}
+
+.intro-card, .progress-card, .task-card, .result-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(34,70,47,.045);
+}
+
+.intro-card {
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.intro-card h2 {
+  color: var(--green);
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.intro-card p { margin: 5px 0; }
+
+.tip {
+  background: #fff8e7;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.progress-card {
+  padding: 19px 22px;
+  margin-bottom: 22px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.progress-numbers {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.progress-track {
+  height: 11px;
+  background: #e9eee8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #7aaf75, var(--green));
+  border-radius: 20px;
+  transition: width .25s;
+}
+
+.task-list {
+  display: grid;
+  gap: 16px;
+}
+
+.task-card {
+  padding: 20px 22px;
+  transition: border-color .2s;
+}
+
+.task-card.correct {
+  border: 2px solid #78ad7b;
+  background: #fbfffa;
+}
+
+.task-card.incorrect {
+  border: 2px solid #d88a82;
+  background: #fffafa;
+}
+
+.task-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.task-number {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.task-direction {
+  font-size: 12px;
+  color: #876b2e;
+  background: #fff5d9;
+  border-radius: 20px;
+  padding: 5px 11px;
+}
+
+.task-instruction {
+  font-size: 14px;
+  color: #718078;
+  margin-bottom: 13px;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.options li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 8px 11px;
+  margin: 5px 0;
+  background: #f7f9f5;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.option-number {
+  flex: 0 0 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light);
+  color: var(--green);
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+
+.answer-input {
+  width: 145px;
+  height: 43px;
+  border: 1.5px solid #cbd8cb;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: var(--dark);
+  text-align: center;
+  outline: none;
+}
+
+.answer-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(36,91,66,.1);
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.check-one, .main-button {
+  background: var(--green);
+  color: white;
+}
+
+.check-one:hover, .main-button:hover {
+  background: var(--dark);
+}
+
+.feedback {
+  display: none;
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.feedback.show { display: block; }
+.feedback.good { background: #eaf5e9; color: #285d35; }
+.feedback.bad { background: #fff0ee; color: #9c3932; }
+
+.correct-order {
+  margin-top: 7px;
+  color: #52665a;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.main-button, .secondary-button {
+  padding: 13px 20px;
+}
+
+.secondary-button {
+  background: #edf2eb;
+  color: var(--green);
+}
+
+.secondary-button:hover { background: #dfe9de; }
+
+.result-card {
+  display: none;
+  padding: 24px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.result-card.show { display: block; }
+
+.result-card h2 {
+  color: var(--green);
+  margin: 0 0 10px;
+}
+
+.result-score {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--green);
+  margin: 8px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: #edf2eb;
+  color: #637368;
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--green);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  header { padding: 22px 17px 27px; }
+  main { padding: 0 11px; margin-top: 16px; }
+  .intro-card, .progress-card, .task-card { padding: 16px; }
+  .options li { font-size: 14px; }
+  .answer-row { align-items: stretch; }
+  .answer-input { width: 125px; }
+  .check-one { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-link" href="./index.html">← Вернуться на сайт</a>
+    <div class="brand">БИОЕГЭ С ЛЮБОВЬЮ</div>
+    <h1>ОГЭ · Линия 3</h1>
+    <p class="subtitle">Систематические таксоны организмов</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro-card">
+    <h2>Практика: систематические таксоны</h2>
+    <p>
+      Установите последовательность систематических таксонов,
+      ориентируясь на условие каждого задания.
+    </p>
+    <div class="tip">
+      <strong>Подсказка:</strong> внимательно читайте направление последовательности.
+      В одних заданиях нужно начинать с самого крупного таксона,
+      в других — с самого маленького.
+      Введите только цифры, без пробелов и запятых.
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Прогресс выполнения</span>
+      <span class="progress-numbers" id="progressText">Проверено: 0 из 77</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-top" style="margin-top:12px;margin-bottom:0">
+      <span id="correctText">Правильных ответов: 0</span>
+      <span id="percentText">0%</span>
+    </div>
+  </section>
+
+  <div class="task-list" id="taskList"></div>
+
+  <div class="actions">
+    <button class="main-button" onclick="checkAll()">Проверить все задания</button>
+    <button class="secondary-button" onclick="resetAll()">Сбросить ответы</button>
+  </div>
+
+  <section class="result-card" id="resultCard">
+    <h2>Результат тренировки</h2>
+    <div class="result-score" id="resultScore">0 из 77</div>
+    <p id="resultMessage"></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>БИОЕГЭ с Любовью · Подготовка к ОГЭ по биологии</p>
+  <a href="./index.html">Вернуться на главную страницу</a>
+</footer>
+
+<script>
+const tasks = [
+{direction:"крупного",items:["царство Животные","семейство Кошачьи акулы","вид Кошачья акула обыкновенная","класс Хрящевые рыбы","тип Хордовые"],answer:"15423"},
+{direction:"крупного",items:["отряд Воробьинообразные","род Вороны","вид Серая ворона","класс Птицы","тип Хордовые"],answer:"54123"},
+{direction:"крупного",items:["отряд Бесхвостые земноводные","род Жабы","вид Серая жаба","класс Земноводные","тип Хордовые"],answer:"54123"},
+{direction:"крупного",items:["класс Земноводные","тип Хордовые","род Жабы","царство Животные","отряд Бесхвостые"],answer:"42153"},
+{direction:"крупного",items:["отряд Кукушкообразные","тип Хордовые","класс Птицы","вид Кукушка обыкновенная","царство Животные"],answer:"52314"},
+{direction:"маленького",items:["семейство Оленевые","отряд Китопарнокопытные","вид Европейский лось","тип Хордовые","класс Млекопитающие"],answer:"31254"},
+{direction:"маленького",items:["вид Семиточечная коровка","отряд Жесткокрылые","тип Членистоногие","семейство Божьи коровки","класс Насекомые"],answer:"14253"},
+{direction:"маленького",items:["класс Птицы","род Неясыти","вид Неясыть обыкновенная","семейство Нормальные совы","отряд Совообразные"],answer:"32451"},
+{direction:"маленького",items:["вид Рябчик обыкновенный","класс Птицы","отряд Курообразные","род Рябчик","семейство Тетеревиные"],answer:"14532"},
+{direction:"крупного",items:["отряд Хищные","семейство Кошачьи","тип Хордовые","класс Млекопитающие","род Пантеры"],answer:"34125"},
+{direction:"крупного",items:["отряд Китопарнокопытные","тип Хордовые","класс Млекопитающие","род Кабаны","царство Животные"],answer:"52314"},
+{direction:"крупного",items:["отряд Хищные","семейство Куньи","тип Хордовые","класс Млекопитающие","род Барсуки"],answer:"34125"},
+{direction:"крупного",items:["отряд Приматы","семейство Мартышкообразные","тип Хордовые","вид Макака-резус","класс Млекопитающие"],answer:"35124"},
+{direction:"маленького",items:["вид Жерлянка краснобрюхая","класс Земноводные","отряд Бесхвостые","род Жерлянки","тип Хордовые"],answer:"14325"},
+{direction:"маленького",items:["вид Лягушка травяная","класс Земноводные","отряд Бесхвостые земноводные","род Лягушки","тип Хордовые"],answer:"14325"},
+{direction:"маленького",items:["вид Саламандра огненная","класс Амфибии","отряд Хвостатые","род Саламандры","тип Хордовые"],answer:"14325"},
+{direction:"маленького",items:["семейство Куньи","класс Млекопитающие","вид Хорь чёрный","тип Хордовые","подтип Позвоночные"],answer:"31254"},
+{direction:"маленького",items:["вид Карась обыкновенный","тип Хордовые","отряд Карпообразные","род Караси","семейство Карповые"],answer:"14532"},
+{direction:"маленького",items:["вид Сойка","класс Птицы","отряд Воробьинообразные","семейство Врановые","тип Хордовые"],answer:"14325"},
+{direction:"крупного",items:["отряд Воробьинообразные","тип Хордовые","класс Птицы","семейство Синицевые","вид Лазоревка обыкновенная"],answer:"23145"},
+{direction:"маленького",items:["вид Тутовый шелкопряд","отряд Чешуекрылые","тип Членистоногие","семейство Настоящие шелкопряды","класс Насекомые"],answer:"14253"},
+{direction:"крупного",items:["вид Уж обыкновенный","класс Пресмыкающиеся","отряд Чешуйчатые","род Ужи","тип Хордовые"],answer:"52341"},
+{direction:"крупного",items:["класс Млекопитающие","тип Хордовые","вид Куница лесная","род Куница","отряд Хищные"],answer:"21543"},
+{direction:"маленького",items:["класс Птицы","род Глухарь","вид Глухарь обыкновенный","семейство Тетеревиные","отряд Курообразные"],answer:"32451"},
+{direction:"крупного",items:["вид Горностай","класс Млекопитающие","отряд Хищные","род Ласки","семейство Куньи"],answer:"23541"},
+{direction:"маленького",items:["класс Птицы","вид Императорский пингвин","семейство Пингвиновые","надотряд Плавающие","отряд Пингвинообразные"],answer:"23541"},
+{direction:"крупного",items:["вид Соболь","класс Млекопитающие","отряд Хищные","род Куницы","тип Хордовые"],answer:"52341"},
+{direction:"крупного",items:["вид Прыткая ящерица","класс Рептилии","отряд Чешуйчатые","род Зелёные ящерицы","семейство Настоящие ящерицы"],answer:"23541"},
+{direction:"крупного",items:["подтип Позвоночные","царство Животные","класс Млекопитающие","отряд Насекомоядные","тип Хордовые"],answer:"25134"},
+{direction:"крупного",items:["класс Птицы","тип Хордовые","вид Воробей домовый","царство Животные","отряд Воробьинообразные"],answer:"42153"},
+{direction:"маленького",items:["отдел Покрытосеменные","класс Однодольные","семейство Злаки","вид Пшеница твёрдая","царство Растения"],answer:"43215"},
+{direction:"крупного",items:["род Клевер","вид Клевер луговой","семейство Бобовые (Мотыльковые)","класс Двудольные","отдел Покрытосеменные"],answer:"54312"},
+{direction:"крупного",items:["семейство Кувшинковые","отдел Покрытосеменные","вид Кубышка жёлтая","род Кубышка","класс Двудольные","царство Растения"],answer:"625143"},
+{direction:"маленького",items:["отдел Покрытосеменные","род Редька","класс Двудольные","царство Растения","вид Редька дикая"],answer:"52314"},
+{direction:"крупного",items:["класс Однодольные","род Ландыш","вид Ландыш майский","семейство Лилейные","отдел Цветковые"],answer:"51423"},
+{direction:"крупного",items:["семейство Орхидные","класс Однодольные","вид Венерин башмачок","отдел Покрытосеменные","царство Растения"],answer:"54213"},
+{direction:"маленького",items:["класс Однодольные","род Осока","вид Осока пузырчатая","семейство Осоковые","отдел Цветковые"],answer:"32415"},
+{direction:"крупного",items:["род Дуб","вид Дуб черешчатый","семейство Буковые","класс Двудольные","отдел Покрытосеменные"],answer:"54312"},
+{direction:"крупного",items:["класс Двудольные","род Топинамбур","вид Топинамбур однолетний","семейство Астровые","отдел Покрытосеменные"],answer:"51423"},
+{direction:"маленького",items:["отдел Покрытосеменные","род Горох","класс Двудольные","семейство Бобовые","вид Горох посевной"],answer:"52431"},
+{direction:"маленького",items:["вид Клён остролистный","класс Двудольные","отдел Покрытосеменные","род Клён","царство Растения"],answer:"14235"},
+{direction:"крупного",items:["семейство Бобовые","род Клевер","вид Клевер луговой","отдел Покрытосеменные","класс Двудольные"],answer:"45123"},
+{direction:"маленького",items:["класс Двудольные","род Жимолость","вид Жимолость настоящая","семейство Жимолостные","отдел Покрытосеменные"],answer:"32415"},
+{direction:"маленького",items:["вид Можжевельник обыкновенный","класс Хвойные","отдел Голосеменные","род Можжевельник","семейство Кипарисовые"],answer:"14523"},
+{direction:"крупного",items:["род Капуста","вид Капуста огородная","класс Двудольные","отдел Покрытосеменные","семейство Крестоцветные"],answer:"43512"},
+{direction:"маленького",items:["класс Двудольные","род Боярышник","вид Боярышник даурский","семейство Розоцветные","отдел Покрытосеменные"],answer:"32415"},
+{direction:"крупного",items:["семейство Росянковые","царство Растения","вид Росянка круглолистная","отдел Покрытосеменные","класс Двудольные"],answer:"24513"},
+{direction:"крупного",items:["класс Двудольные","род Василёк","вид Василёк луговой","семейство Астровые","отдел Покрытосеменные"],answer:"51423"},
+{direction:"крупного",items:["семейство Зонтичные","отдел Покрытосеменные","вид Борщевик Сосновского","царство Растения","класс Двудольные"],answer:"42513"},
+{direction:"крупного",items:["класс Двудольные","род Рябина","вид Рябина обыкновенная","семейство Розоцветные","отдел Цветковые"],answer:"51423"},
+{direction:"маленького",items:["семейство Губоцветные","род Яснотка","вид Яснотка белая","отдел Покрытосеменные","класс Двудольные"],answer:"32154"},
+{direction:"крупного",items:["вид Сурепка обыкновенная","класс Двудольные","семейство Капустные","род Сурепка","отдел Покрытосеменные"],answer:"52341"},
+{direction:"крупного",items:["класс Двудольные","род Донник","вид Донник лекарственный","семейство Бобовые","отдел Цветковые"],answer:"51423"},
+{direction:"маленького",items:["вид Яблоня домашняя","царство Растения","семейство Розоцветные","отдел Покрытосеменные","класс Двудольные"],answer:"13542"},
+{direction:"маленького",items:["класс Двудольные","род Черника","вид Черника обыкновенная","семейство Вересковые","отдел Цветковые"],answer:"32415"},
+{direction:"крупного",items:["класс Двудольные","род Подсолнечник","вид Подсолнечник однолетний","семейство Астровые","отдел Покрытосеменные"],answer:"51423"},
+{direction:"крупного",items:["род Донник","вид Донник лекарственный","класс Двудольные","отдел Покрытосеменные","семейство Бобовые (Мотыльковые)"],answer:"43512"},
+{direction:"маленького",items:["семейство Рогозовые","порядок Злакоцветные","вид Рогоз узколистный","отдел Покрытосеменные","класс Однодольные"],answer:"31254"},
+{direction:"крупного",items:["класс Двудольные","род Люцерна","вид Люцерна синяя","семейство Бобовые","отдел Цветковые"],answer:"51423"},
+{direction:"крупного",items:["вид Ярутка полевая","класс Двудольные","отдел Покрытосеменные","род Ярутка","семейство Капустные"],answer:"32541"},
+{direction:"крупного",items:["семейство Бобовые","род Клевер","вид Клевер луговой","отдел Покрытосеменные","класс Двудольные"],answer:"45123"},
+{direction:"крупного",items:["семейство Берёзовые","порядок Букоцветные","вид Берёза повислая","отдел Покрытосеменные","класс Двудольные"],answer:"45213"},
+{direction:"крупного",items:["класс Двудольные","семейство Липовые","род Липа","вид Липа сердцелистная","отдел Покрытосеменные"],answer:"51234"},
+{direction:"крупного",items:["класс Двудольные","род Тополь","вид Осина","семейство Ивовые","отдел Покрытосеменные"],answer:"51423"},
+{direction:"маленького",items:["отдел Покрытосеменные","класс Двудольные","семейство Розовые","вид Шиповник собачий","царство Растения"],answer:"43215"},
+{direction:"крупного",items:["вид Щитовник игольчатый","класс Папоротниковые","отдел Папоротниковидные","род Щитовник","семейство Щитовниковые"],answer:"32541"},
+{direction:"крупного",items:["вид Соловей обыкновенный","класс Птицы","отряд Воробьинообразные","род Соловьи","семейство Мухоловковые"],answer:"23541"},
+{direction:"маленького",items:["класс Птицы","род Филин","вид Филин обыкновенный","семейство Нормальные совы","отряд Совообразные"],answer:"32451"},
+{direction:"маленького",items:["вид Морская свинка","класс Млекопитающие","отряд Грызуны","подтип Позвоночные","тип Хордовые"],answer:"13245"},
+{direction:"маленького",items:["вид Тундряная куропатка","класс Птицы","отряд Курообразные","род Белые куропатки","семейство Тетеревиные"],answer:"14532"},
+{direction:"крупного",items:["род Пищухи","отряд Зайцеобразные","класс Млекопитающие","тип Хордовые","царство Животные"],answer:"54321"},
+{direction:"маленького",items:["вид Кряква","отряд Гусеобразные","класс Птицы","род Речные утки","семейство Утиные"],answer:"14523"},
+{direction:"крупного",items:["вид Речная выдра","класс Млекопитающие","семейство Куньи","отряд Хищные","тип Хордовые"],answer:"52431"},
+{direction:"маленького",items:["вид Тритон гребенчатый","класс Амфибии","отряд Хвостатые","род Тритоны","тип Хордовые"],answer:"14325"},
+{direction:"крупного",items:["отряд Хищные","семейство Псовые","тип Хордовые","вид Лисица обыкновенная","класс Млекопитающие"],answer:"35124"},
+{direction:"крупного",items:["отряд Зайцеобразные","тип Хордовые","класс Млекопитающие","род Заяц","царство Животные"],answer:"52314"},
+{direction:"маленького",items:["класс Двудольные","отдел Покрытосеменные","род Пастернак","семейство Зонтичные","вид Пастернак посевной"],answer:"53412"}
+];
+
+const STORAGE_KEY = "bioege_oge_line3_v2";
+const answers = {};
+const checked = {};
+
+function normalize(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+
+  list.innerHTML = tasks.map((task, index) => {
+    const id = index + 1;
+
+    const options = task.items.map((item, i) => `
+      <li>
+        <span class="option-number">${i + 1}</span>
+        <span>${item}</span>
+      </li>
+    `).join("");
+
+    return `
+      <article class="task-card" id="task-${id}">
+        <div class="task-heading">
+          <span class="task-number">Задание ${id}</span>
+          <span class="task-direction">
+            От ${task.direction === "крупного" ? "наибольшего" : "наименьшего"}
+          </span>
+        </div>
+
+        <div class="task-instruction">
+          Установите последовательность систематических таксонов.
+        </div>
+
+        <ul class="options">${options}</ul>
+
+        <div class="answer-row">
+          <input
+            class="answer-input"
+            id="answer-${id}"
+            type="text"
+            inputmode="numeric"
+            maxlength="${task.items.length}"
+            placeholder="${"•".repeat(task.items.length)}"
+            aria-label="Ответ на задание ${id}"
+            autocomplete="off"
+            oninput="handleInput(${id})"
+          >
+          <button class="check-one" onclick="checkTask(${id})">
+            Проверить
+          </button>
+        </div>
+
+        <div class="feedback" id="feedback-${id}"></div>
+      </article>
+    `;
+  }).join("");
+
+  loadProgress();
+  updateProgress();
+}
+
+function getOrderedItems(task) {
+  return task.answer.split("").map(number => {
+    return `${number}) ${task.items[Number(number) - 1]}`;
+  });
+}
+
+function handleInput(id) {
+  const task = tasks[id - 1];
+  const input = document.getElementById(`answer-${id}`);
+
+  input.value = normalize(input.value).slice(0, task.items.length);
+
+  answers[id] = input.value;
+  checked[id] = false;
+
+  document.getElementById(`task-${id}`).classList.remove("correct", "incorrect");
+
+  const feedback = document.getElementById(`feedback-${id}`);
+  feedback.className = "feedback";
+  feedback.innerHTML = "";
+
+  saveProgress();
+  updateProgress();
+}
+
+function checkTask(id) {
+  const task = tasks[id - 1];
+  const input = document.getElementById(`answer-${id}`);
+  const value = normalize(input.value);
+  const card = document.getElementById(`task-${id}`);
+  const feedback = document.getElementById(`feedback-${id}`);
+
+  if (value.length !== task.items.length) {
+    feedback.className = "feedback show bad";
+    feedback.innerHTML = `Введите последовательность из ${task.items.length} цифр.`;
+    card.classList.remove("correct", "incorrect");
+    return;
+  }
+
+  answers[id] = value;
+  checked[id] = true;
+
+  const isCorrect = value === task.answer;
+
+  card.classList.toggle("correct", isCorrect);
+  card.classList.toggle("incorrect", !isCorrect);
+
+  if (isCorrect) {
+    feedback.className = "feedback show good";
+    feedback.innerHTML = "<strong>Верно! Отличная работа.</strong>";
+  } else {
+    feedback.className = "feedback show bad";
+    feedback.innerHTML = `
+      <strong>Пока неверно.</strong>
+      Правильный ответ: <strong>${task.answer}</strong>
+      <div class="correct-order">
+        <strong>Правильный порядок:</strong><br>
+        ${getOrderedItems(task).join("<br>")}
+      </div>
+    `;
+  }
+
+  saveProgress();
+  updateProgress();
+}
+
+function checkAll() {
+  tasks.forEach((task, index) => {
+    const id = index + 1;
+    const input = document.getElementById(`answer-${id}`);
+
+    if (normalize(input.value).length === task.items.length) {
+      checkTask(id);
+    }
+  });
+
+  const completed = tasks.filter((task, index) =>
+    checked[index + 1] === true
+  ).length;
+
+  const correct = tasks.filter((task, index) =>
+    checked[index + 1] === true &&
+    answers[index + 1] === task.answer
+  ).length;
+
+  document.getElementById("resultScore").textContent =
+    `${correct} из ${tasks.length}`;
+
+  document.getElementById("resultMessage").textContent =
+    `Проверено заданий: ${completed} из ${tasks.length}. Правильных ответов: ${correct}.`;
+
+  const resultCard = document.getElementById("resultCard");
+  resultCard.classList.add("show");
+  resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function updateProgress() {
+  const completed = tasks.filter((task, index) =>
+    checked[index + 1] === true
+  ).length;
+
+  const correct = tasks.filter((task, index) =>
+    checked[index + 1] === true &&
+    answers[index + 1] === task.answer
+  ).length;
+
+  const percent = Math.round(completed / tasks.length * 100);
+
+  document.getElementById("progressText").textContent =
+    `Проверено: ${completed} из ${tasks.length}`;
+
+  document.getElementById("correctText").textContent =
+    `Правильных ответов: ${correct}`;
+
+  document.getElementById("percentText").textContent =
+    `${percent}%`;
+
+  document.getElementById("progressFill").style.width =
+    `${percent}%`;
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers,
+      checked
+    }));
+  } catch (error) {
+    console.warn("Не удалось сохранить прогресс", error);
+  }
+}
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!saved) return;
+
+    Object.assign(answers, saved.answers || {});
+    Object.assign(checked, saved.checked || {});
+
+    tasks.forEach((task, index) => {
+      const id = index + 1;
+      const input = document.getElementById(`answer-${id}`);
+
+      input.value = answers[id] || "";
+
+      if (checked[id] && input.value.length === task.items.length) {
+        checkTask(id);
+      }
+    });
+  } catch (error) {
+    console.warn("Не удалось загрузить прогресс", error);
+  }
+}
+
+function resetAll() {
+  if (!confirm("Сбросить все ответы и результаты тренировки?")) return;
+
+  tasks.forEach((task, index) => {
+    const id = index + 1;
+
+    document.getElementById(`answer-${id}`).value = "";
+
+    const card = document.getElementById(`task-${id}`);
+    card.classList.remove("correct", "incorrect");
+
+    const feedback = document.getElementById(`feedback-${id}`);
+    feedback.className = "feedback";
+    feedback.innerHTML = "";
+
+    delete answers[id];
+    delete checked[id];
+  });
+
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("resultCard").classList.remove("show");
+
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderTasks();
+</script>
+
+</body>
+</html>
 
