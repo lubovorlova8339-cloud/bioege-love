@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ · Линия 2 — БИОЕГЭ с Любовью</title>
+
+<style>
+:root {
+  --green:#315f45;
+  --green-dark:#244936;
+  --green-light:#eaf2eb;
+  --gold:#c5a45b;
+  --cream:#fbfaf5;
+  --text:#303b33;
+  --muted:#788078;
+  --red:#b94b45;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.55;
+}
+header{
+  background:var(--green-dark);
+  color:white;
+  padding:22px 16px;
+  text-align:center;
+}
+header .brand{
+  color:#e4d3a6;
+  font-size:13px;
+  letter-spacing:1.5px;
+  margin-bottom:5px;
+}
+header h1{font-size:25px;margin:5px 0}
+header p{margin:4px 0;color:#e3e9e3;font-size:14px}
+.container{max-width:850px;margin:25px auto;padding:0 16px 40px}
+.top-links{
+  display:flex;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:18px
+}
+.link-btn{
+  display:inline-block;text-decoration:none;
+  color:var(--green);border:1px solid #cbd8cc;
+  padding:9px 14px;border-radius:10px;
+  font-size:14px;background:white
+}
+.progress-card,.question-card,.result-card{
+  background:white;border:1px solid #e3e7df;
+  border-radius:16px;padding:22px;
+  box-shadow:0 4px 15px rgba(35,65,45,.05);
+  margin-bottom:18px
+}
+.progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress-text{font-weight:bold;color:var(--green)}
+.progress-track{
+  height:9px;background:#edf0e9;border-radius:20px;
+  overflow:hidden;margin-top:12px
+}
+.progress-fill{
+  height:100%;width:0;background:var(--gold);
+  transition:width .25s
+}
+.question-label{
+  color:var(--gold);font-size:13px;
+  font-weight:bold;letter-spacing:1px;text-transform:uppercase
+}
+.question-card h2{font-size:21px;color:var(--green-dark);margin:7px 0 12px}
+.instruction{font-size:15px;margin-bottom:18px}
+.task-id{font-size:12px;color:var(--muted);margin-bottom:10px}
+.organisms{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin:15px 0 20px
+}
+.organism{
+  background:#f7f8f3;border:1px solid #e6e9e1;
+  border-radius:10px;padding:11px 13px;
+  display:flex;gap:9px;align-items:flex-start
+}
+.letter{
+  flex:0 0 25px;height:25px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--green-light);color:var(--green);
+  font-weight:bold
+}
+.options-title{font-weight:bold;color:var(--green-dark);margin:15px 0 8px}
+.options{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px
+}
+.option{
+  border:1px solid #e5e8df;border-radius:9px;
+  padding:9px 11px;background:#fff;font-size:14px
+}
+.option b{color:var(--green);margin-right:7px}
+.answers{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin:18px 0
+}
+.answer-field label{
+  display:block;font-weight:bold;color:var(--green);
+  margin-bottom:5px
+}
+.answer-field select{
+  width:100%;padding:12px 8px;border-radius:9px;
+  border:1px solid #ccd7cc;background:white;
+  color:var(--text);font-size:17px
+}
+.answer-field select:focus{outline:2px solid var(--gold)}
+.answer-field select.correct{border:2px solid #43845a;background:#edf7ef}
+.answer-field select.wrong{border:2px solid var(--red);background:#fff0ef}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{
+  border:0;border-radius:10px;padding:12px 18px;
+  font-size:14px;font-weight:bold;cursor:pointer;
+  transition:.2s
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--green);color:white}
+.primary:hover{background:var(--green-dark)}
+.secondary{background:#edf2ec;color:var(--green-dark)}
+.gold-btn{background:#f3ead4;color:#695321}
+.feedback{
+  display:none;margin-top:18px;padding:15px;
+  border-radius:11px;font-size:15px
+}
+.feedback.show{display:block}
+.feedback.good{background:#edf7ef;border:1px solid #b9d8bf}
+.feedback.bad{background:#fff2ef;border:1px solid #e9c2bd}
+.feedback strong{display:block;margin-bottom:5px}
+.navigation{
+  display:flex;justify-content:space-between;gap:10px;
+  margin-top:18px
+}
+.counter{color:var(--muted);font-size:13px}
+.result-card{text-align:center;display:none}
+.result-card h2{color:var(--green-dark)}
+.score{font-size:42px;font-weight:bold;color:var(--green)}
+.result-card p{color:var(--muted)}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25px}
+@media(max-width:560px){
+  header h1{font-size:21px}
+  .container{padding:0 11px 30px}
+  .progress-card,.question-card,.result-card{padding:16px}
+  .organisms,.options{grid-template-columns:1fr}
+  .answers{gap:6px}
+  .answer-field select{font-size:15px;padding:11px 4px}
+  .question-card h2{font-size:19px}
+  button{padding:11px 13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">БИОЕГЭ С ЛЮБОВЬЮ</div>
+  <h1>ОГЭ · Линия 2</h1>
+  <p>Царства живой природы</p>
+</header>
+
+<main class="container">
+
+  <div class="top-links">
+    <a class="link-btn" href="./bank-oge.html">← Вернуться в банк ОГЭ</a>
+    <a class="link-btn" href="./index.html">На главную сайта</a>
+  </div>
+
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span class="progress-text" id="progressText">Задание 1 из 76</span>
+      <span class="counter" id="scoreText">Верно: 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="question-card" id="questionCard">
+    <div class="task-id" id="taskId"></div>
+    <div class="question-label">Практика · задание на соответствие</div>
+    <h2>Установите соответствие между организмами и царствами живой природы</h2>
+
+    <div class="instruction">
+      К каждому элементу первого столбца подберите соответствующий элемент из второго столбца.
+      Запишите выбранные цифры под соответствующими буквами.
+    </div>
+
+    <div class="organisms" id="organisms"></div>
+
+    <div class="options-title">Царства живой природы</div>
+    <div class="options" id="options"></div>
+
+    <div class="options-title">Ваш ответ</div>
+    <div class="answers" id="answers">
+      <div class="answer-field">
+        <label for="answerA">А</label>
+        <select id="answerA"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="answer-field">
+        <label for="answerB">Б</label>
+        <select id="answerB"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="answer-field">
+        <label for="answerC">В</label>
+        <select id="answerC"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="answer-field">
+        <label for="answerD">Г</label>
+        <select id="answerD"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="checkBtn" onclick="checkAnswer()">Проверить ответ</button>
+      <button class="secondary" onclick="clearAnswer()">Очистить</button>
+      <button class="gold-btn" id="showBtn" onclick="showAnswer()">Показать ответ</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="navigation">
+      <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Назад</button>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()">Следующее →</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="question-label">Тренировка завершена</div>
+    <h2>Результат работы</h2>
+    <div class="score" id="finalScore">0 из 76</div>
+    <p id="finalPercent"></p>
+    <p id="finalMessage"></p>
+    <div class="result-actions">
+      <button class="primary" onclick="restart()">Пройти заново</button>
+      <a class="link-btn" href="./bank-oge.html">Вернуться в банк ОГЭ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  БИОЕГЭ с Любовью · Тренажёр для подготовки к ОГЭ по биологии
+</footer>
+
+<script>
+/*
+Формат данных:
+номер задания | порядок царств 1–4 | правильный ответ | организмы А,Б,В,Г
+Коды царств:
+Ж — Животные, Р — Растения, Г — Грибы, Б — Бактерии.
+*/
+
+const rawTasks = `
+1|ЖРГБ|1324|гидра длинностебельчатая~пеницилл отмеченный~черника обыкновенная~болгарская палочка
+2|БГРЖ|3241|берёза опушенная~мухомор весенний~большой пёстрый дятел~синегнойная палочка
+3|БРГЖ|3421|опёнок осенний~серая куропатка~хрен обыкновенный~бацилла сибирской язвы
+4|ГРБЖ|3142|кишечная палочка~серая гниль земляники~белая планария~подорожник большой
+5|РЖБГ|1243|рябина черноплодная~медуза аурелия~трутовик окаймлённый~сальмонелла кишечная
+6|БГРЖ|2431|корончатая ржавчина овса~тутовый шелкопряд~тополь бальзамический~кишечная палочка
+7|РЖБГ|3421|тифозная сальмонелла~дрожжи~уссурийский тигр~яблоня домашняя
+8|БРГЖ|2431|пастушья сумка обыкновенная~серый журавль~сосновая ржавчина~кишечная палочка
+9|БГРЖ|3412|рябина карликовая~кукушка чёрная~бацилла сибирской язвы~сосновая ржавчина
+10|РЖБГ|1243|элодея канадская~виноградная улитка~трутовик плоский~сальмонелла кишечная
+11|ГРБЖ|2413|мята перечная~синица длиннохвостая~снежная плесень ржи~сальмонелла
+12|ГРБЖ|3214|чумная палочка~клевер ползучий~опёнок летний~карась серебристый
+13|ЖРГБ|4213|бруцелла бычья~малина лесная~широкий лентец~мукор
+14|ЖРГБ|1243|полёвка обыкновенная~горошек мышиный~холерный вибрион~трутовик обыкновенный
+15|ЖГРБ|3241|венерина мухоловка~опёнок летний~клостридия ботулиновая~карась серебристый
+16|БГЖР|3241|серая жаба~трутовик окаймлённый~дуб черешчатый~холерный вибрион
+17|ЖБГР|4132|кипарис~речной рак~серая гниль земляники~холерный вибрион
+18|ГБРЖ|3142|капуста огородная~шампиньон~медицинская пиявка~болгарская палочка
+19|ЖБГР|2341|болгарская палочка~опёнок летний~земляника лесная~тля капустная
+20|БГЖР|1432|сальмонелла~сосна обыкновенная~гидра стебельчатая~трутовик обыкновенный
+21|ГБРЖ|2134|стрептококк~дрожжи~цикорий~тетерев
+22|БГЖР|4213|тростник сахарный~аспергилл чёрный~палочка молочнокислая~тигр уссурийский
+23|БГЖР|2134|опёнок зимний~клостридия ботулиновая~муравей лесной~тисс ягодный
+24|ЖРГБ|1243|медведь белый~плаун булавовидный~столбнячная палочка~сыроежка зеленоватая
+25|ГРБЖ|1342|пеницилл отмеченный~сенная палочка~стриж чёрный~папоротник щитовник мужской
+26|БГЖР|4231|мох сфагнум береговой~бледная поганка~сом европейский~чумная палочка
+27|ЖБГР|4132|хвощ полевой~ястреб перепелятник~аспергилл дымящий~кишечная палочка
+28|ГЖБР|3142|кишечная палочка~дрожжи пекарские~горох посевной~сверчок домовый
+29|БГЖР|4321|ромашка лекарственная~сосальщик печёночный~аспергилл жёлтый~палочка Коха
+30|БГЖР|4132|лиственница сибирская~кишечная палочка~амёба обыкновенная~фитофтора
+31|РЖГБ|1234|бузина чёрная~малый прудовик~лисичка ложная~сенная палочка
+32|ЖБГР|4231|можжевельник~сальмонелловая палочка~аспергилл чёрный~бобр канадский
+33|ЖРГБ|4321|болгарская палочка~пеницилл зеленоватый~рябина красная~скумбрия восточная
+34|ЖРБГ|4321|опёнок летний~клостридия столбнячная~ламинария~карась серебристый
+35|ЖБГР|4132|свёкла огородная~малый прудовик~маслёнок обыкновенный~чумная палочка
+36|БГРЖ|3421|пырей ползучий~планария белая~головня пузырчатая~палочка сальмонелловая
+37|БГЖР|4213|ландыш майский~дрожжи пекарские~болгарская палочка~инфузория туфелька
+38|БЖРГ|3241|мох сфагнум~горностай~спорынья~туберкулёзная палочка
+39|БЖРГ|3241|мох кукушкин лён~крот обыкновенный~ржавчина злаков~палочка Коха
+40|ГЖБР|2143|ворона серая~подосиновик красный~мак самосейка~сальмонелла кишечная
+41|ЖБГР|4123|вороний глаз обыкновенный~пингвин императорский~сенная палочка~спорынья
+42|РЖГБ|4321|сальмонелла~вёшенка обыкновенная~аскарида человеческая~осина
+43|БГЖР|1243|туберкулёзная палочка~пеницилл~одуванчик лекарственный~малярийный плазмодий
+44|ГРЖБ|4132|клостридия мясная~маслёнок обыкновенный~уж обыкновенный~хвощ лесной
+45|БГРЖ|3421|малина лесная~акула белая~опёнок ложный~палочка столбнячная
+46|БГЖР|4321|яблоня домашняя~осётр каспийский~мукор китайский~бацилла чумная
+47|ГЖБР|2143|лентец широкий~маслёнок обыкновенный~тополь чёрный~холерный вибрион
+48|ЖБГР|1243|снежный барс~клостридия столбнячная~полынь горькая~груздь настоящий
+49|БГЖР|4321|ель канадская~речной окунь~груздь настоящий~сальмонелла
+50|БГЖР|4213|папоротник орляк обыкновенный~рыжик еловый~сальмонелла кишечная~кукушка
+51|БГРЖ|3421|ольха чёрная~камбала южная~опёнок ложный~столбнячная палочка
+52|БГРЖ|4231|широкопалый речной рак~сыроежка жгучеедкая~подорожник большой~кишечная палочка
+53|БЖРГ|3241|щавель конский~мидия черноморская~подосиновик~болгарская палочка
+54|ЖБГР|4132|сосна кедровая~ёж европейский~ржавчина~сальмонелла
+55|ГЖРБ|4123|молочнокислая палочка~подосиновик красный~шакал~берёза повислая
+56|БЖРГ|3241|тюльпан луковичный~лягушка травяная~груздь весенний~клостридия молочнокислая
+57|ГБРЖ|1324|мукор~рябина обыкновенная~холерный вибрион~ланцетник
+58|ЖРГБ|4321|клостридия мясная~груздь настоящий~рябина черноплодная~черепаха болотная
+59|ГБРЖ|2134|бруцелла бычья~мухомор весенний~пихта бальзамическая~шмель луговой
+60|БГЖР|4213|сфагнум болотный~опёнок осенний~синегнойная палочка~медведь бурый
+61|БГЖР|4321|клён остролистный~плотва обыкновенная~аспергилл жёлтый~туберкулёзная палочка
+62|БГРЖ|3421|крапива двудомная~речной рак~головня пузырчатая~сальмонелловая палочка
+63|ЖБГР|4132|морковь огородная~жаба серая~подберёзовик~холерный вибрион
+64|ЖГРБ|1423|слизень голый~стрептококк~трутовик окаймлённый~чеснок
+65|БЖРГ|1324|стрептококк~пшеница~певчий дрозд~бледная поганка
+66|БГЖР|4213|пузыреплодник калинолистный~свинушка тонкая~бруцелла свиная~щука
+67|РЖГБ|4231|бацилла сибирской язвы~синица большая~мухомор красный~горошек мышиный
+68|БГЖР|1243|чумная бацилла~шампиньон~картофель~дождевой червь
+69|ЖБГР|4132|элодея канадская~прудовик малый~опёнок обыкновенный~стафилококк
+70|БГЖР|4321|клевер белый~полёвка обыкновенная~мукор китайский~стафилококк
+71|РЖГБ|1234|каштан конский~медуза аурелия~лисичка ложная~палочка сенная
+72|ГБРЖ|2134|кишечная палочка~подберёзовик~шиповник обыкновенный~пчела медоносная
+73|БГРЖ|3124|лиственница обыкновенная~сальмонелла~снежная плесень ржи~ящерица прыткая
+74|БГЖР|4321|пихта белая~пчела медоносная~мухомор пантерный~тифозная сальмонелла
+75|РЖГБ|4231|бацилла сибирской язвы~улитка виноградная~мухомор красный~смородина чёрная
+76|БГРЖ|4231|кузнечик зелёный~сыроежка зеленоватая~ель обыкновенная~бацилла сибирской язвы
+`;
+
+const kingdomNames = {
+  "Ж":"Животные",
+  "Р":"Растения",
+  "Г":"Грибы",
+  "Б":"Бактерии"
+};
+
+const tasks = rawTasks.trim().split("\n").map(line => {
+  const parts = line.trim().split("|");
+  return {
+    id: parts[0],
+    options: parts[1].split(""),
+    answer: parts[2],
+    organisms: parts[3].split("~")
+  };
+});
+
+let current = 0;
+let checked = {};
+let shown = {};
+let answers = {};
+
+const letters = ["А","Б","В","Г"];
+
+function renderTask(){
+  const task = tasks[current];
+
+  document.getElementById("taskId").textContent =
+    "Номер задания в подборке: " + (current+1) +
+    " · ID: " + task.id;
+
+  document.getElementById("progressText").textContent =
+    "Задание " + (current+1) + " из " + tasks.length;
+
+  document.getElementById("progressFill").style.width =
+    ((current+1)/tasks.length*100) + "%";
+
+  document.getElementById("scoreText").textContent =
+    "Верно: " + Object.values(checked).filter(Boolean).length;
+
+  document.getElementById("organisms").innerHTML =
+    task.organisms.map((name,i)=>`
+      <div class="organism">
+        <span class="letter">${letters[i]}</span>
+        <span>${name}</span>
+      </div>
+    `).join("");
+
+  document.getElementById("options").innerHTML =
+    task.options.map((code,i)=>`
+      <div class="option">
+        <b>${i+1})</b>${kingdomNames[code]}
+      </div>
+    `).join("");
+
+  letters.forEach((letter,i)=>{
+    const select = document.getElementById("answer"+letter);
+    select.value = answers[current] ? answers[current][i] || "" : "";
+    select.className = "";
+
+    if(checked[current] || shown[current]){
+      const correct = task.answer[i];
+      if(select.value === correct) select.classList.add("correct");
+      else if(select.value) select.classList.add("wrong");
+    }
+  });
+
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").innerHTML = "";
+
+  if(checked[current]){
+    showFeedback(checked[current]);
+  } else if(shown[current]){
+    showFeedback("shown");
+  }
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").textContent =
+    current === tasks.length-1 ? "Завершить →" : "Следующее →";
+}
+
+function getUserAnswer(){
+  return letters.map(letter =>
+    document.getElementById("answer"+letter).value
+  ).join("");
+}
+
+function checkAnswer(){
+  const user = getUserAnswer();
+
+  if(user.includes("")){
+    alert("Заполни все четыре поля ответа.");
+    return;
+  }
+
+  answers[current] = user.split("");
+  const correct = tasks[current].answer;
+  checked[current] = user === correct;
+
+  renderTask();
+}
+
+function showFeedback(status){
+  const task = tasks[current];
+  const feedback = document.getElementById("feedback");
+  const correct = task.answer;
+
+  feedback.classList.add("show");
+
+  if(status === "shown"){
+    feedback.classList.add("good");
+    feedback.innerHTML =
+      "<strong>Правильный ответ: " + correct.split("").join(" ") +
+      "</strong>Ответ открыт для самопроверки. Попробуй объяснить, к какому царству относится каждый организм.";
+    return;
+  }
+
+  if(status){
+    feedback.classList.add("good");
+    feedback.innerHTML =
+      "<strong>Верно! Отличная работа.</strong>" +
+      "Правильный ответ: " + correct.split("").join(" ") + ".";
+  } else {
+    feedback.classList.add("bad");
+    feedback.innerHTML =
+      "<strong>Пока неверно. Разбери соответствия.</strong>" +
+      "Правильный ответ: " + correct.split("").join(" ") + ".";
+  }
+}
+
+function showAnswer(){
+  shown[current] = true;
+  renderTask();
+  showFeedback("shown");
+}
+
+function clearAnswer(){
+  letters.forEach(letter=>{
+    const select = document.getElementById("answer"+letter);
+    select.value = "";
+    select.className = "";
+  });
+  delete answers[current];
+  delete checked[current];
+  delete shown[current];
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").innerHTML = "";
+  updateScore();
+}
+
+function updateScore(){
+  document.getElementById("scoreText").textContent =
+    "Верно: " + Object.values(checked).filter(Boolean).length;
+}
+
+function previousQuestion(){
+  if(current > 0){
+    current--;
+    renderTask();
+  }
+}
+
+function nextQuestion(){
+  if(current < tasks.length-1){
+    current++;
+    renderTask();
+  } else {
+    finishTraining();
+  }
+}
+
+function finishTraining(){
+  document.getElementById("questionCard").style.display = "none";
+  document.getElementById("progressCard").style.display = "none";
+
+  const resultCard = document.getElementById("resultCard");
+  resultCard.style.display = "block";
+
+  const score = Object.values(checked).filter(Boolean).length;
+  const percent = Math.round(score/tasks.length*100);
+
+  document.getElementById("finalScore").textContent =
+    score + " из " + tasks.length;
+
+  document.getElementById("finalPercent").textContent =
+    "Правильно выполнено: " + percent + "%";
+
+  let message = "";
+  if(percent >= 90) message = "Отличный результат! Ты хорошо ориентируешься в царствах живой природы.";
+  else if(percent >= 70) message = "Хорошая работа! Повтори организмы, в которых допустил ошибки.";
+  else if(percent >= 50) message = "Есть хорошая основа. Повтори признаки царств и продолжай тренировку.";
+  else message = "Стоит ещё раз повторить признаки основных царств живой природы и вернуться к заданиям.";
+
+  document.getElementById("finalMessage").textContent = message;
+}
+
+function restart(){
+  current = 0;
+  checked = {};
+  shown = {};
+  answers = {};
+
+  document.getElementById("questionCard").style.display = "block";
+  document.getElementById("progressCard").style.display = "block";
+  document.getElementById("resultCard").style.display = "none";
+
+  renderTask();
+}
+
+renderTask();
+</script>
+</body>
+</html>
