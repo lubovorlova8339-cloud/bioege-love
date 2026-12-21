@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ · Линия 8 — БИОЕГЭ с Любовью</title>
+
+<style>
+:root{
+  --green:#315f45;
+  --green-dark:#244936;
+  --green-light:#eaf2eb;
+  --gold:#c5a45b;
+  --cream:#fbfaf5;
+  --text:#303b33;
+  --muted:#788078;
+  --red:#b94b45;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.55;
+}
+header{
+  background:var(--green-dark);color:white;
+  padding:22px 16px;text-align:center;
+}
+header .brand{
+  color:#e4d3a6;font-size:13px;
+  letter-spacing:1.5px;margin-bottom:5px;
+}
+header h1{font-size:25px;margin:5px 0}
+header p{margin:4px 0;color:#e3e9e3;font-size:14px}
+.container{max-width:850px;margin:25px auto;padding:0 16px 40px}
+.top-links{
+  display:flex;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:18px
+}
+.link-btn{
+  display:inline-block;text-decoration:none;color:var(--green);
+  border:1px solid #cbd8cc;padding:9px 14px;
+  border-radius:10px;font-size:14px;background:white
+}
+.progress-card,.question-card,.result-card{
+  background:white;border:1px solid #e3e7df;
+  border-radius:16px;padding:22px;
+  box-shadow:0 4px 15px rgba(35,65,45,.05);
+  margin-bottom:18px
+}
+.progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress-text{font-weight:bold;color:var(--green)}
+.progress-track{
+  height:9px;background:#edf0e9;border-radius:20px;
+  overflow:hidden;margin-top:12px
+}
+.progress-fill{
+  height:100%;width:0;background:var(--gold);
+  transition:width .25s
+}
+.question-label{
+  color:var(--gold);font-size:13px;font-weight:bold;
+  letter-spacing:1px;text-transform:uppercase
+}
+.question-card h2{font-size:21px;color:var(--green-dark);margin:7px 0 12px}
+.instruction{font-size:15px;margin-bottom:18px}
+.task-table{
+  width:100%;border-collapse:collapse;margin:18px 0 22px;
+  font-size:15px;table-layout:fixed
+}
+.task-table th{
+  background:var(--green-light);color:var(--green-dark);
+  font-weight:bold;padding:12px 10px;
+  border:1px solid #d5e0d5;text-align:center
+}
+.task-table td{
+  padding:13px 11px;border:1px solid #e0e6dc;
+  text-align:center;vertical-align:middle;
+  overflow-wrap:anywhere
+}
+.task-table tr:nth-child(even) td{background:#fafbf8}
+.task-table td:first-child{font-weight:bold;color:var(--green-dark)}
+.missing{
+  color:var(--gold);font-weight:bold;font-size:19px
+}
+.options-title{font-weight:bold;color:var(--green-dark);margin:18px 0 9px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{
+  border:1px solid #e5e8df;border-radius:9px;
+  padding:10px 12px;background:#fff;font-size:14px
+}
+.option b{color:var(--green);margin-right:7px}
+.answer-area{
+  margin-top:20px;padding:15px;
+  background:#f7f8f3;border:1px solid #e6e9e1;border-radius:12px
+}
+.answer-area label{
+  display:block;font-weight:bold;color:var(--green-dark);
+  margin-bottom:8px
+}
+.answer-area select{
+  width:100%;max-width:280px;padding:12px;
+  border-radius:9px;border:1px solid #ccd7cc;
+  background:white;color:var(--text);font-size:17px
+}
+.answer-area select:focus{outline:2px solid var(--gold)}
+.answer-area select.correct{border:2px solid #43845a;background:#edf7ef}
+.answer-area select.wrong{border:2px solid var(--red);background:#fff0ef}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{
+  border:0;border-radius:10px;padding:12px 18px;
+  font-size:14px;font-weight:bold;cursor:pointer;transition:.2s
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--green);color:white}
+.primary:hover{background:var(--green-dark)}
+.secondary{background:#edf2ec;color:var(--green-dark)}
+.gold-btn{background:#f3ead4;color:#695321}
+.feedback{
+  display:none;margin-top:18px;padding:15px;
+  border-radius:11px;font-size:15px
+}
+.feedback.show{display:block}
+.feedback.good{background:#edf7ef;border:1px solid #b9d8bf}
+.feedback.bad{background:#fff2ef;border:1px solid #e9c2bd}
+.feedback strong{display:block;margin-bottom:5px}
+.navigation{
+  display:flex;justify-content:space-between;gap:10px;margin-top:18px
+}
+.counter{color:var(--muted);font-size:13px}
+.result-card{text-align:center;display:none}
+.result-card h2{color:var(--green-dark)}
+.score{font-size:42px;font-weight:bold;color:var(--green)}
+.result-card p{color:var(--muted)}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25px}
+@media(max-width:560px){
+  header h1{font-size:21px}
+  .container{padding:0 11px 30px}
+  .progress-card,.question-card,.result-card{padding:16px}
+  .options{grid-template-columns:1fr}
+  .question-card h2{font-size:19px}
+  .task-table{font-size:13px}
+  .task-table th,.task-table td{padding:9px 6px}
+  button{padding:11px 13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">БИОЕГЭ С ЛЮБОВЬЮ</div>
+  <h1>ОГЭ · Линия 8</h1>
+  <p>Установление взаимосвязей между объектами, структурами и процессами</p>
+</header>
+
+<main class="container">
+
+  <div class="top-links">
+    <a class="link-btn" href="./bank-oge.html">← Вернуться в банк ОГЭ</a>
+    <a class="link-btn" href="./index.html">На главную сайта</a>
+  </div>
+
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span class="progress-text" id="progressText">Задание 1 из 73</span>
+      <span class="counter" id="scoreText">Верно: 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="question-card" id="questionCard">
+    <div class="question-label">Практика · задание на установление взаимосвязи</div>
+    <h2>Проанализируйте таблицу</h2>
+
+    <div class="instruction">
+      В приведённой ниже таблице между позициями первого и второго столбцов имеется взаимосвязь.
+      Определите, какое понятие следует вписать на место пропуска, и выберите правильный вариант ответа.
+    </div>
+
+    <div id="taskTable"></div>
+
+    <div class="options-title">Варианты ответа</div>
+    <div class="options" id="options"></div>
+
+    <div class="answer-area">
+      <label for="answerSelect">Ваш ответ</label>
+      <select id="answerSelect">
+        <option value="">Выберите вариант</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="checkBtn" onclick="checkAnswer()">Проверить ответ</button>
+      <button class="secondary" onclick="clearAnswer()">Очистить</button>
+      <button class="gold-btn" onclick="showAnswer()">Показать ответ</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="navigation">
+      <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Назад</button>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()">Следующее →</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="question-label">Тренировка завершена</div>
+    <h2>Результат работы</h2>
+    <div class="score" id="finalScore">0 из 73</div>
+    <p id="finalPercent"></p>
+    <p id="finalMessage"></p>
+    <div class="result-actions">
+      <button class="primary" onclick="restart()">Пройти заново</button>
+      <a class="link-btn" href="./bank-oge.html">Вернуться в банк ОГЭ</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  БИОЕГЭ с Любовью · Тренажёр для подготовки к ОГЭ по биологии
+</footer>
+
+<script>
+/*
+Каждое задание:
+[заголовок 1, заголовок 2,
+ значение 1, значение 2,
+ значение 3, значение 4,
+ варианты ответа, правильный ответ]
+
+Знак — обозначает место пропуска в таблице.
+Исходные ID заданий не используются.
+*/
+
+const tasks = [
+[
+"Ткань","Орган",
+"Соединительная ткань","Кость",
+"—","Миокард",
+["мышечная ткань","нервная ткань","покровная ткань","железистая ткань"],1
+],
+[
+"Объект","Процесс",
+"Почка","Выделение",
+"—","Газообмен",
+["сердце","легкое","печень","селезенка"],2
+],
+[
+"Объект","Функция",
+"—","Опора, транспорт, защита",
+"Эпителиальная","Защита, выделение секрета",
+["механическая","мышечная","нервная","соединительная"],4
+],
+[
+"Объект","Функция",
+"—","Синтез белка",
+"Клеточная мембрана","Транспорт веществ в клетку",
+["рибосома","вакуоль","митохондрия","клеточный центр"],1
+],
+[
+"Структура клетки","Процесс",
+"Аппарат Гольджи","Упаковка и сортировка молекул",
+"—","Синтез АТФ",
+["лизосома","вакуоль","митохондрия","клеточный центр"],3
+],
+[
+"Структура клетки","Процесс",
+"Цитоплазматическая мембрана","Транспорт веществ",
+"—","Синтез белков",
+["лизосома","вакуоль","рибосома","клеточный центр"],3
+],
+[
+"Целое","Часть",
+"—","Шляпка",
+"Почка","Почечные чешуйки",
+["цветоножка","гаметофит","плодовое тело","заросток"],3
+],
+[
+"Объект","Процесс",
+"Гамета","Половое размножение",
+"—","Бесполое размножение",
+["спора","семя","плод","цветок"],1
+],
+[
+"Целое","Часть",
+"Половая система","—",
+"Жабры","Жаберные тычинки",
+["мочеточник","семенник","нефрон","гипофиз"],2
+],
+[
+"Целое","Часть",
+"Семенник","—",
+"Почка","Нефрон",
+["личинка","гамета","организм","зародыш"],2
+],
+[
+"Объект","Процесс",
+"Капсула нефрона","—",
+"Чувствительный нейрон","Проведение нервного импульса в ЦНС",
+["фильтрация крови","газообмен","образование АТФ","перенос генетической информации"],1
+],
+[
+"Целое","Часть",
+"Почка","—",
+"Кишечник","Прямая кишка",
+["мозжечок","нейрон","нефрон","альвеола"],3
+],
+[
+"Объект","Процесс",
+"Капсула нефрона","—",
+"Полулунный клапан","Движение крови в одном направлении",
+["обмен газов","клеточный иммунитет","фильтрация крови","гуморальная регуляция"],3
+],
+[
+"Объект","Процесс",
+"Печень","—",
+"Створчатый клапан","Движение крови в одном направлении",
+["обмен газов","пищеварение","образование желчи","нервная регуляция"],3
+],
+[
+"Объект","Процесс",
+"Желудок","Расщепление белков",
+"—","Выработка фермента",
+["мышечная ткань","головной мозг","кожа","слюнная железа"],4
+],
+[
+"Целое","Часть",
+"Пищеварительная система","—",
+"Эндокринная система","Гипофиз",
+["почка","щитовидная железа","кровеносный сосуд","печень"],4
+],
+[
+"Объект","Процесс",
+"Альвеола","Газообмен",
+"Тонкий кишечник","—",
+["всасывание аминокислот, глюкозы","фильтрация крови","синтез АТФ","выработка гормонов"],1
+],
+[
+"Объект","Процесс",
+"Лёгкое","—",
+"Клеточный центр","Деление клетки",
+["кровообращение","обмен веществ","газообмен","поглощение азота"],3
+],
+[
+"Объект","Процесс",
+"Трахея","—",
+"Чувствительный нейрон","Проведение нервного импульса в ЦНС",
+["звукообразование","газообмен","образование АТФ","проведение воздуха"],4
+],
+[
+"Объект","Процесс",
+"Печень","Образование желчи",
+"Створчатый клапан","—",
+["движение пищи из желудка в кишечник","образование тромба","однонаправленный ток крови","смешивание крови в желудочке"],3
+],
+[
+"Целое","Часть",
+"Кровеносная система","—",
+"Жабры","Жаберные тычинки",
+["система органов","капилляр","желудок","покров тела"],2
+],
+[
+"Объект","Функция",
+"Серое вещество мозга","Обработка сенсорной информации",
+"—","Кроветворение",
+["белое вещество мозга","красный костный мозг","экзокринная часть поджелудочной железы","корковое вещество надпочечников"],2
+],
+[
+"Объект","Функция",
+"Надпочечник","Синтез адреналина",
+"Кровь","—",
+["расщепление жиров","транспорт веществ","синтез АТФ","пищеварение"],2
+],
+[
+"Объект","Процесс",
+"Серое вещество мозга","Обработка сенсорной информации",
+"—","Синтез гормонов",
+["белое вещество мозга","красный костный мозг","экзокринная часть поджелудочной железы","корковое вещество надпочечников"],4
+],
+[
+"Целое","Часть",
+"Нервная ткань","Нейрон",
+"Эндокринная система","—",
+["почка","щитовидная железа","кровеносный сосуд","печень"],2
+],
+[
+"Объект","Процесс",
+"Рецептор","Преобразование внешнего раздражителя в нервный импульс",
+"Чувствительный нейрон","—",
+["проведение нервного импульса от ЦНС","проведение нервного импульса в ЦНС","обработка поступающей информации","непосредственное выполнение команды"],2
+],
+[
+"Объект","Процесс",
+"—","Преобразование внешнего раздражителя в нервный импульс",
+"Рабочий орган","Непосредственное выполнение команды",
+["рецептор","чувствительный нейрон","двигательный нейрон","нервный центр"],1
+],
+[
+"Объект","Процесс",
+"—","Проведение",
+"Мышечное волокно","Сокращение",
+["лизосома","нейрон","эпителий","соединительная ткань"],2
+],
+[
+"Объект","Свойство",
+"Нейрон","—",
+"Мужская гамета","Подвижность",
+["нервная система","сократимость","возбудимость","серое вещество"],3
+],
+[
+"Целое","Часть",
+"—","Зелёная железа",
+"Паук","Хелицеры",
+["гидра","лягушка","речной рак","осьминог"],3
+],
+[
+"Целое","Часть",
+"—","Трахеи",
+"Ланцетник","Жабры",
+["гидра","лягушка","шмель","мидия"],3
+],
+[
+"Объект","Процесс",
+"Зигота","Развитие зародыша",
+"—","Образование заростка",
+["гамета","циста","спора","почка"],3
+],
+[
+"Целое","Часть",
+"—","Столбик",
+"Лист","Листовая пластинка",
+["цветоложе","пестик","тычинка","чашелистик"],2
+],
+[
+"Целое","Часть",
+"—","Завязь",
+"Лист","Листовая пластинка",
+["цветоложе","пестик","тычинка","венчик"],2
+],
+[
+"Целое","Часть",
+"—","Семязачаток",
+"Почка","Почечные чешуи",
+["венчик","пестик","тычинка","цветоложе"],2
+],
+[
+"Целое","Часть",
+"—","Венчик",
+"Почка","Почечные чешуи",
+["корнеплод","вегетативный побег","цветок","черешок"],3
+],
+[
+"Целое","Часть",
+"—","Зачаточный бутон",
+"Лист","Листовая пластинка",
+["зародыш","генеративная почка","околоцветник","початок"],2
+],
+[
+"Целое","Часть",
+"—","Рыльце",
+"Почка","Почечные чешуи",
+["цветоножка","пестик","тычинка","чашелистик"],2
+],
+[
+"Целое","Часть",
+"—","Лепесток",
+"Лист","Листовая пластинка",
+["венчик","пестик","тычинка","завязь"],1
+],
+[
+"Целое","Часть",
+"—","Пыльник",
+"Лист","Листовая пластинка",
+["цветоложе","пестик","тычинка","венчик"],3
+],
+[
+"Целое","Часть",
+"—","Чашелистик",
+"Лист","Листовая пластинка",
+["чашечка","пестик","венчик","завязь"],1
+],
+[
+"Целое","Часть",
+"Чашечка","Чашелистик",
+"Корень","—",
+["клубень","вегетативный орган","корнеплод","корневые волоски"],4
+],
+[
+"Целое","Часть",
+"Чашечка","Чашелистик",
+"Лист","—",
+["венчик","пестик","черешок","пыльник"],3
+],
+[
+"Целое","Часть",
+"Чашечка","Чашелистик",
+"Лист","—",
+["венчик","черешок","пестик","пыльник"],2
+],
+[
+"Целое","Часть",
+"Околоцветник","Венчик",
+"Побег","—",
+["корень","лист","ножка","шляпка"],2
+],
+[
+"Объект","Процесс",
+"Альвеола","Газообмен между окружающей средой и кровью",
+"—","Минеральное питание растений",
+["лист","корень","стебель","плод"],2
+],
+[
+"Целое","Часть",
+"—","Лист",
+"Почка","Почечные чешуи",
+["корнеплод","побег","стебель","черешок"],2
+],
+[
+"Ткань","Функция",
+"Луб","Обеспечивает передвижение продуктов фотосинтеза",
+"—","Обеспечивает прочность",
+["образовательная","фотосинтезирующая","механическая","покровная"],3
+],
+[
+"Ткань","Функция",
+"Ксилема","—",
+"Механическая","Обеспечивает прочность",
+["обеспечивает рост растения в толщину","обеспечивает передвижение продуктов фотосинтеза","обеспечивает передвижение воды с минеральными веществами","защищает от воздействий окружающей среды"],3
+],
+[
+"Целое","Часть",
+"Проводящая ткань","Ситовидная трубка",
+"Покровная ткань листа","—",
+["древесинное волокно","чечевичка","сосудисто-волокнистый пучок","устьице"],4
+],
+[
+"Объект","Процесс",
+"Образовательная ткань","—",
+"Корневой волосок","Всасывание",
+["накопление питательных веществ","проведение воды","защита от высыхания","деление клеток"],4
+],
+[
+"Ткань","Орган",
+"—","Спинной мозг",
+"Мышечная","Миокард",
+["мышечная ткань","нервная ткань","покровная ткань","железистая ткань"],2
+],
+[
+"Целое","Часть",
+"—","Семя",
+"Корневая система","Боковой корень",
+["плод","соцветие","цветок","плодовое тело"],1
+],
+[
+"Ткань","Функции",
+"Соединительная","Опорная, транспортная, защитная",
+"Эпителиальная","—",
+["регуляторная, чувствительная","двигательная, защитная","запасающая, терморегуляторная","защитная, секреторная"],4
+],
+[
+"Объект","Процесс",
+"Образовательная ткань","Деление",
+"Корневой волосок","—",
+["растяжение","проведение","защита","всасывание"],4
+],
+[
+"Ткань","Функция",
+"Луб","—",
+"Механическая","Обеспечивает прочность",
+["обеспечивает рост растения в толщину","обеспечивает передвижение продуктов фотосинтеза","обеспечивает передвижение воды с минеральными веществами","защищает от воздействий окружающей среды"],2
+],
+[
+"Объект","Процесс",
+"Ядро","Хранение информации",
+"—","Деление клетки",
+["клеточный центр","митохондрия","рибосома","вакуоль"],1
+],
+[
+"Объект","Процесс",
+"Хлоропласт","Фотосинтез",
+"Лейкопласт","—",
+["синтез молекул АТФ","запасание питательных веществ","окраска плодов и семян","синтез белков"],2
+],
+[
+"Объект","Процесс",
+"Рибосома","Синтез белка",
+"Клеточная мембрана","—",
+["синтез жиров","транспорт веществ","синтез АТФ","деление клетки"],2
+],
+[
+"Объект","Процесс",
+"Ядро","Хранение наследственной информации",
+"—","Внутриклеточное пищеварение",
+["лизосома","хлоропласт","цитоплазма","рибосома"],1
+],
+[
+"Объект","Процесс",
+"Митохондрия","Дыхание",
+"—","Фотосинтез",
+["рибосома","хлоропласт","ядро","комплекс Гольджи"],2
+],
+[
+"Объект","Процесс",
+"Клеточная мембрана","Транспорт веществ",
+"Рибосома","—",
+["синтез жиров","транспорт веществ","синтез АТФ","синтез белка"],4
+],
+[
+"Объект","Процесс",
+"—","Фотосинтез",
+"Клеточный центр","Деление клетки",
+["ЭПС","хлоропласт","рибосома","ядро"],2
+],
+[
+"Объект","Процесс",
+"—","Клеточное дыхание (окисление)",
+"Клеточный центр","Деление клетки",
+["ядро","митохондрия","рибосома","хлоропласт"],2
+],
+[
+"Объект","Процесс",
+"—","Хранение наследственной информации",
+"Лизосома","Внутриклеточное пищеварение",
+["ядро","хлоропласт","цитоплазма","рибосома"],1
+],
+[
+"Объект","Процесс",
+"Комплекс Гольджи","—",
+"Клеточный центр","Деление клетки",
+["синтез АТФ","синтез белка","выведение веществ из клетки","хранение информации"],3
+],
+[
+"Объект","Процесс",
+"—","Синтез АТФ",
+"Клеточный центр","Деление клетки",
+["вакуоль","митохондрия","рибосома","ядро"],2
+],
+[
+"Объект","Процесс",
+"Митохондрия","—",
+"Клеточный центр","Деление клетки",
+["синтез АТФ","фагоцитоз","выделение веществ","хранение информации"],1
+],
+[
+"Объект","Процесс",
+"—","Хранение продуктов жизнедеятельности растительной клетки",
+"Лизосома","Внутриклеточное пищеварение",
+["ядро","вакуоль","рибосома","митохондрия"],2
+],
+[
+"Объект","Процесс",
+"—","Транспорт веществ в клетке",
+"Клеточный центр","Деление клетки",
+["вакуоль","митохондрия","рибосома","ЭПС"],4
+],
+[
+"Объект","Процесс",
+"—","Хранение информации",
+"Клеточный центр","Деление клетки",
+["вакуоль","ЭПС","рибосома","ядро"],4
+],
+[
+"Объект","Процесс",
+"Клеточная мембрана","—",
+"Рибосома","Синтез белка",
+["синтез жиров","транспорт веществ","дыхание","фотосинтез"],2
+],
+[
+"Объект","Функция",
+"Рибосома","Синтез белков",
+"Клеточная мембрана","—",
+["синтез жиров","транспорт веществ","синтез АТФ","деление клетки"],2
+]
+];
+
+let current = 0;
+let checked = {};
+let shown = {};
+let answers = {};
+
+const STORAGE_KEY = "bioege_line8_progress_v1";
+
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      current,checked,shown,answers
+    }));
+  }catch(e){}
+}
+
+function loadProgress(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved){
+      current = Math.min(Math.max(saved.current || 0,0),tasks.length-1);
+      checked = saved.checked || {};
+      shown = saved.shown || {};
+      answers = saved.answers || {};
+    }
+  }catch(e){}
+}
+
+function renderTask(){
+  const task = tasks[current];
+
+  document.getElementById("progressText").textContent =
+    "Задание " + (current+1) + " из " + tasks.length;
+
+  document.getElementById("progressFill").style.width =
+    ((current+1)/tasks.length*100) + "%";
+
+  document.getElementById("scoreText").textContent =
+    "Верно: " + Object.values(checked).filter(Boolean).length;
+
+  const values = [task[2],task[4]];
+  const rightValues = [task[3],task[5]];
+
+  document.getElementById("taskTable").innerHTML = `
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>${task[0]}</th>
+          <th>${task[1]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>${formatCell(values[0])}</td>
+          <td>${formatCell(rightValues[0])}</td>
+        </tr>
+        <tr>
+          <td>${formatCell(values[1])}</td>
+          <td>${formatCell(rightValues[1])}</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById("options").innerHTML =
+    task[6].map((option,i)=>`
+      <div class="option">
+        <b>${i+1})</b>${option}
+      </div>
+    `).join("");
+
+  const select = document.getElementById("answerSelect");
+  select.value = answers[current] || "";
+  select.className = "";
+
+  if(checked[current] !== undefined || shown[current]){
+    if(select.value === String(task[7])){
+      select.classList.add("correct");
+    }else if(select.value){
+      select.classList.add("wrong");
+    }
+  }
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback";
+  feedback.innerHTML = "";
+
+  if(checked[current] !== undefined){
+    showFeedback(checked[current]);
+  }else if(shown[current]){
+    showFeedback("shown");
+  }
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").textContent =
+    current === tasks.length-1 ? "Завершить →" : "Следующее →";
+
+  saveProgress();
+}
+
+function formatCell(value){
+  if(value === "—"){
+    return '<span class="missing">?</span>';
+  }
+  return value;
+}
+
+function checkAnswer(){
+  const select = document.getElementById("answerSelect");
+  const user = select.value;
+
+  if(!user){
+    alert("Выбери вариант ответа.");
+    return;
+  }
+
+  answers[current] = user;
+  checked[current] = Number(user) === tasks[current][7];
+  delete shown[current];
+
+  saveProgress();
+  renderTask();
+}
+
+function showFeedback(status){
+  const task = tasks[current];
+  const feedback = document.getElementById("feedback");
+  const correct = task[7];
+
+  feedback.classList.add("show");
+
+  if(status === "shown"){
+    feedback.classList.add("good");
+    feedback.innerHTML =
+      "<strong>Правильный ответ: " + correct + "</strong>" +
+      "Ответ открыт для самопроверки. Попробуй объяснить взаимосвязь между элементами таблицы.";
+    return;
+  }
+
+  if(status){
+    feedback.classList.add("good");
+    feedback.innerHTML =
+      "<strong>Верно! Отличная работа.</strong>" +
+      "Правильный ответ: " + correct + ".";
+  }else{
+    feedback.classList.add("bad");
+    feedback.innerHTML =
+      "<strong>Пока неверно. Разбери взаимосвязь.</strong>" +
+      "Правильный ответ: " + correct + ".";
+  }
+}
+
+function showAnswer(){
+  shown[current] = true;
+  delete checked[current];
+  saveProgress();
+  renderTask();
+  showFeedback("shown");
+}
+
+function clearAnswer(){
+  document.getElementById("answerSelect").value = "";
+  document.getElementById("answerSelect").className = "";
+
+  delete answers[current];
+  delete checked[current];
+  delete shown[current];
+
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("feedback").innerHTML = "";
+
+  saveProgress();
+  updateScore();
+}
+
+function updateScore(){
+  document.getElementById("scoreText").textContent =
+    "Верно: " + Object.values(checked).filter(Boolean).length;
+}
+
+function previousQuestion(){
+  if(current > 0){
+    current--;
+    renderTask();
+  }
+}
+
+function nextQuestion(){
+  if(current < tasks.length-1){
+    current++;
+    renderTask();
+  }else{
+    finishTraining();
+  }
+}
+
+function finishTraining(){
+  document.getElementById("questionCard").style.display = "none";
+  document.getElementById("progressCard").style.display = "none";
+
+  const resultCard = document.getElementById("resultCard");
+  resultCard.style.display = "block";
+
+  const score = Object.values(checked).filter(Boolean).length;
+  const percent = Math.round(score/tasks.length*100);
+
+  document.getElementById("finalScore").textContent =
+    score + " из " + tasks.length;
+
+  document.getElementById("finalPercent").textContent =
+    "Правильно выполнено: " + percent + "%";
+
+  let message = "";
+
+  if(percent >= 90){
+    message = "Отличный результат! Ты хорошо ориентируешься во взаимосвязях между биологическими объектами и процессами.";
+  }else if(percent >= 70){
+    message = "Хорошая работа! Повтори задания, в которых допустил ошибки.";
+  }else if(percent >= 50){
+    message = "Есть хорошая основа. Повтори функции клеточных структур, тканей и органов.";
+  }else{
+    message = "Стоит повторить основные биологические понятия и продолжить тренировку.";
+  }
+
+  document.getElementById("finalMessage").textContent = message;
+}
+
+function restart(){
+  if(!confirm("Начать тренировку заново? Текущий прогресс будет сброшен.")){
+    return;
+  }
+
+  current = 0;
+  checked = {};
+  shown = {};
+  answers = {};
+
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+  }catch(e){}
+
+  document.getElementById("questionCard").style.display = "block";
+  document.getElementById("progressCard").style.display = "block";
+  document.getElementById("resultCard").style.display = "none";
+
+  renderTask();
+}
+
+loadProgress();
+renderTask();
+</script>
+</body>
+</html>
