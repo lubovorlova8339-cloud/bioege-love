@@ -414,7 +414,7 @@ function showResults() {
   const checked = state.filter(s => s.checked);
   const correct = checked.filter(s => s.correct).length;
 
-  $("score").textContent = `${correct} из ${tasks.length}`;
+  $("score").textContent = `${correct} из ${checked.length}`;
   $("resultText").textContent =
     `Проверено самостоятельно: ${checked.length} из ${tasks.length}. Задания, в которых вы только посмотрели ответ, не засчитываются.`;
 }
