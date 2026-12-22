@@ -859,7 +859,35 @@ function showAnswer(){
 }
 
 function clearAnswer(){
-  if(checked[current])return;
+ function clearAnswer(){
+  // Очищаем введённый ответ
+  $("answerInput").value="";
+
+  // Разрешаем снова вводить ответ
+  $("answerInput").disabled=false;
+
+  // Сбрасываем результат проверки
+  delete checked[current];
+
+  // Убираем сообщение о правильности ответа
+  $("feedback").className="feedback";
+  $("feedback").style.display="none";
+  $("feedback").textContent="";
+
+  // Убираем объяснение
+  $("explanation").style.display="none";
+  $("explanation").textContent="";
+
+  // Снова активируем кнопки
+  $("checkBtn").disabled=false;
+  $("showBtn").disabled=false;
+
+  // Обновляем прогресс
+  updateProgress();
+
+  // Возвращаем курсор в поле ответа
+  $("answerInput").focus();
+}
   $("answerInput").value="";
   $("answerInput").focus();
 }
